@@ -1,3 +1,4 @@
+const root = document.documentElement;
 const body = document.body;
 const header = document.querySelector('.site-header');
 const mobileNav = document.querySelector('.mobile-nav');
@@ -5,11 +6,56 @@ const mobileToggle = document.querySelector('.mobile-toggle');
 const mobileMenuLabel = mobileToggle?.querySelector('.menu-label');
 const navigationLinks = [...document.querySelectorAll('.mobile-nav a')];
 const backToTop = document.querySelector('#back-to-top');
+const scrollProgressBar = document.querySelector('[data-scroll-progress]');
 const timelineProgress = document.querySelector('.timeline-progress');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 requestAnimationFrame(() => body.classList.add('is-ready'));
 
+// Theme mode switcher (Light / Dark)
+const THEME_KEY = 'credence-theme';
+const lightBtns = [...document.querySelectorAll('[data-theme-btn="light"]')];
+const darkBtns = [...document.querySelectorAll('[data-theme-btn="dark"]')];
+
+function applyTheme(mode) {
+  const isDark = mode === 'dark';
+  root.classList.toggle('dark', isDark);
+  root.classList.toggle('light', !isDark);
+
+  lightBtns.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(!isDark));
+    btn.classList.toggle('bg-[#E1DCC9]', !isDark);
+    btn.classList.toggle('text-[#412D15]', !isDark);
+    btn.classList.toggle('shadow-sm', !isDark);
+    btn.classList.toggle('ring-1', !isDark);
+    btn.classList.toggle('ring-[#412D15]/25', !isDark);
+    btn.classList.toggle('text-[#E1DCC9]/70', isDark);
+  });
+
+  darkBtns.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(isDark));
+    btn.classList.toggle('bg-[#000000]', isDark);
+    btn.classList.toggle('text-[#E1DCC9]', isDark);
+    btn.classList.toggle('shadow-sm', isDark);
+    btn.classList.toggle('ring-1', isDark);
+    btn.classList.toggle('ring-[#E1DCC9]/30', isDark);
+    btn.classList.toggle('text-[#412D15]/75', !isDark);
+  });
+
+  try {
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  } catch {
+    // ignore storage errors
+  }
+}
+
+const initialTheme = root.classList.contains('dark') ? 'dark' : 'light';
+applyTheme(initialTheme);
+
+lightBtns.forEach((btn) => btn.addEventListener('click', () => applyTheme('light')));
+darkBtns.forEach((btn) => btn.addEventListener('click', () => applyTheme('dark')));
+
+// Mobile menu
 function setMobileMenu(open) {
   if (!mobileNav || !mobileToggle) return;
   mobileNav.classList.toggle('open', open);
@@ -95,6 +141,12 @@ function updateScrollControls() {
   header?.classList.toggle('scrolled', window.scrollY > 24);
   const backToTopThreshold = Math.min(600, window.innerHeight * 0.75);
   backToTop?.classList.toggle('show', window.scrollY > backToTopThreshold);
+
+  if (scrollProgressBar) {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+    scrollProgressBar.style.width = `${pct.toFixed(1)}%`;
+  }
 }
 
 updateScrollControls();
@@ -138,7 +190,8 @@ if (sections.length && desktopNavLinks.length) {
     if (!current) return;
     desktopNavLinks.forEach((link) => {
       const href = link.getAttribute('href') || '';
-      link.classList.toggle('active', href === `#${current.target.id}`);
+      const isMatch = href === `#${current.target.id}`;
+      link.classList.toggle('active', isMatch);
     });
   }, { rootMargin: '-30% 0px -60% 0px', threshold: [0, .25, .7] });
 
@@ -167,8 +220,8 @@ function applySchemePreset(schemeValue, shouldScroll = true, shouldFocus = true)
     );
     if (matchedOption) {
       select.value = matchedOption.value;
-      select.classList.add('ring-2', 'ring-gold');
-      setTimeout(() => select.classList.remove('ring-2', 'ring-gold'), 2000);
+      select.classList.add('ring-2', 'ring-[#E1DCC9]');
+      setTimeout(() => select.classList.remove('ring-2', 'ring-[#E1DCC9]'), 2000);
     }
   }
   if (shouldScroll) {

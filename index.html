@@ -1,71 +1,135 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="light scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Credence Certification Services provides independent third-party certification, verification and assessment services across quality, food safety, environment, energy and social compliance.">
-  <meta name="theme-color" content="#0D2138">
+  <meta name="theme-color" content="#1F150C">
   <title>Credence Certification Services | Independent Certification</title>
   <link rel="icon" type="image/svg+xml" href="assets/credence-icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    (function(){try{var t=localStorage.getItem('credence-theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.classList.remove('light');}}catch(e){}})();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+
+    :root {
+      /* Core Brand HEX Codes */
+      --brand-black: #000000;
+      --brand-espresso: #1f150c;
+      --brand-umber: #412d15;
+      --brand-parchment: #e1dcc9;
+      /* Semantic HSL Tokens (Tailwind / shadcn) */
+      --background: 47 28% 84%;           /* #E1DCC9 */
+      --foreground: 33 51% 17%;           /* #412D15 */
+      --surface-subtle: 47 28% 84%;       /* #E1DCC9 */
+      --surface-mint: 43 24% 80%;         /* Tonal contrast band */
+      --card: 47 28% 84%;                 /* #E1DCC9 */
+      --card-foreground: 33 51% 17%;      /* #412D15 */
+      --popover: 47 28% 84%;              /* #E1DCC9 */
+      --popover-foreground: 33 51% 17%;   /* #412D15 */
+      --primary: 28 44% 9%;               /* #1F150C */
+      --primary-foreground: 47 28% 84%;   /* #E1DCC9 */
+      --secondary: 33 51% 17%;            /* #412D15 */
+      --secondary-foreground: 47 28% 84%; /* #E1DCC9 */
+      --muted: 43 24% 80%;
+      --muted-foreground: 33 51% 17%;     /* #412D15 */
+      --accent: 28 44% 9%;                /* #1F150C */
+      --accent-foreground: 47 28% 84%;    /* #E1DCC9 */
+      --border: 33 30% 62%;
+      --input: 33 30% 62%;
+      --ring: 28 44% 9%;                  /* #1F150C */
+    }
+    .dark {
+      --background: 0 0% 0%;              /* #000000 */
+      --foreground: 47 28% 84%;           /* #E1DCC9 */
+      --surface-subtle: 28 44% 9%;        /* #1F150C */
+      --surface-mint: 28 44% 9%;          /* #1F150C */
+      --card: 28 44% 9%;                  /* #1F150C */
+      --card-foreground: 47 28% 84%;      /* #E1DCC9 */
+      --popover: 28 44% 9%;               /* #1F150C */
+      --popover-foreground: 47 28% 84%;   /* #E1DCC9 */
+      --primary: 47 28% 84%;              /* #E1DCC9 */
+      --primary-foreground: 0 0% 0%;      /* #000000 */
+      --secondary: 33 51% 17%;            /* #412D15 */
+      --secondary-foreground: 47 28% 84%; /* #E1DCC9 */
+      --muted: 28 44% 9%;                 /* #1F150C */
+      --muted-foreground: 47 22% 72%;
+      --accent: 33 51% 17%;               /* #412D15 */
+      --accent-foreground: 47 28% 84%;    /* #E1DCC9 */
+      --border: 33 45% 24%;
+      --input: 33 45% 24%;
+      --ring: 47 28% 84%;                 /* #E1DCC9 */
+    }
+
     @theme {
-      --color-navy-deep: #0D2138;
-      --color-navy: #17314F;
-      --color-navy-medium: #203F63;
-      --color-gold: #E4AB3F;
-      --color-gold-light: #F1C86F;
-      --color-paper: #F8F7F3;
-      --color-slate-copy: #5B6775;
-      --color-border-soft: #D8DEE5;
-      --font-display: "Archivo", sans-serif;
-      --font-body: "Manrope", sans-serif;
-      --font-mono: "IBM Plex Mono", monospace;
-      --shadow-premium: 0 28px 70px rgba(13, 33, 56, .14);
+      --color-background: hsl(var(--background));
+      --color-foreground: hsl(var(--foreground));
+      --color-parchment: #E1DCC9;
+      --color-umber: #412D15;
+      --color-espresso: #1F150C;
+      --color-obsidian: #000000;
+      --font-display: "Poppins", sans-serif;
+      --font-sans: "Inter", sans-serif;
+      --shadow-premium: 0 24px 60px rgba(31, 21, 12, .16);
     }
 
     @layer base {
-      html { scroll-padding-top: 5rem; }
-      body { @apply overflow-x-hidden bg-paper font-body text-navy-deep antialiased; }
-      h1, h2, h3 { @apply font-display text-balance; }
+      html { scroll-padding-top: 6.5rem; }
+      body {
+        background-color: hsl(var(--background));
+        color: hsl(var(--foreground));
+        font-family: "Inter", sans-serif;
+        font-size: 15px;
+        line-height: 1.66;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        font-family: "Poppins", sans-serif;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
       a, button, summary { -webkit-tap-highlight-color: transparent; }
-      :focus-visible { @apply outline-3 outline-offset-4 outline-gold; }
+      :focus-visible { outline: 2px solid #412D15; outline-offset: 3px; }
+      .dark :focus-visible { outline-color: #E1DCC9; }
     }
 
     @layer components {
       .section-shell { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12; }
       .section-pad { @apply py-16 md:py-20 lg:py-24; }
-      .eyebrow { @apply font-mono text-[11px] font-medium tracking-[.16em] uppercase; }
-      .section-heading { @apply mx-auto mt-5 max-w-5xl text-center font-display text-[38px] leading-[1.02] font-semibold tracking-[-.035em] uppercase sm:text-[44px] md:text-[52px] lg:text-[68px]; }
-      .section-intro { @apply mx-auto mt-6 max-w-2xl text-center text-[17px] leading-8 text-slate-copy; }
-      .gold-label { @apply font-mono text-[11px] font-bold tracking-[.12em] text-gold uppercase; }
-      .primary-button { @apply inline-flex min-h-12 items-center justify-center gap-5 rounded-lg bg-gold px-5 py-3 font-mono text-xs font-semibold tracking-[.04em] text-navy-deep uppercase transition duration-200 hover:-translate-y-0.5 hover:bg-gold-light hover:shadow-lg; }
-      .secondary-button { @apply inline-flex min-h-12 items-center justify-center gap-5 rounded-lg border border-white/30 px-5 py-3 font-mono text-xs font-semibold tracking-[.04em] text-white uppercase transition duration-200 hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/5; }
+      .eyebrow { @apply font-display text-[12px] font-semibold tracking-[.22em] uppercase; }
+      .section-heading { @apply mx-auto mt-4 max-w-4xl text-center font-display text-[34px] leading-[1.08] font-bold tracking-[-0.035em] sm:text-[44px] lg:text-[54px]; }
+      .section-intro { @apply mx-auto mt-5 max-w-2xl text-center text-[16px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85; }
+      .btn-light-primary { @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[#1F150C] px-5 py-3 font-display text-xs font-semibold tracking-[.04em] text-[#E1DCC9] uppercase transition duration-200 hover:-translate-y-0.5 hover:bg-[#000000] dark:bg-[#E1DCC9] dark:text-[#000000] dark:hover:bg-[#E1DCC9]/90; }
+      .btn-light-outline { @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-[#412D15] bg-transparent px-5 py-3 font-display text-xs font-semibold tracking-[.04em] text-[#412D15] uppercase transition duration-200 hover:-translate-y-0.5 hover:bg-[#412D15] hover:text-[#E1DCC9] dark:border-[#E1DCC9]/65 dark:text-[#E1DCC9] dark:hover:bg-[#E1DCC9] dark:hover:text-[#000000]; }
+      .btn-dark-primary { @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[#E1DCC9] px-5 py-3 font-display text-xs font-semibold tracking-[.04em] text-[#000000] uppercase transition duration-200 hover:-translate-y-0.5 hover:bg-[#E1DCC9]/90; }
+      .btn-dark-outline { @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-[#E1DCC9] bg-transparent px-5 py-3 font-display text-xs font-semibold tracking-[.04em] text-[#E1DCC9] uppercase transition duration-200 hover:-translate-y-0.5 hover:bg-[#E1DCC9] hover:text-[#000000]; }
     }
 
-    .site-header.scrolled, .site-header.menu-open { background: rgba(13,33,56,.98); box-shadow: 0 12px 36px rgba(4,15,27,.22); }
-    .nav-link::after { content: ""; position: absolute; left: 0; bottom: .25rem; width: 100%; height: 1px; background: #E4AB3F; transform: scaleX(0); transform-origin: right; transition: transform .22s ease; }
-    .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); transform-origin: left; }
+    .nav-link.active { background-color: #1F150C; color: #E1DCC9; font-weight: 600; }
+    .dark .nav-link.active { background-color: #E1DCC9; color: #000000; }
     [data-dropdown].is-open [data-dropdown-panel] { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
     [data-dropdown].is-open [data-dropdown-caret] { transform: rotate(180deg); }
     .mobile-nav.open { opacity: 1; visibility: visible; transform: translateY(0); }
-    .mobile-toggle[aria-expanded="true"] { border-color: rgba(228,171,63,.8); background: rgba(228,171,63,.1); color: #F1C86F; }
     .mobile-toggle[aria-expanded="true"] .menu-line:nth-of-type(1) { transform: translateY(7px) rotate(45deg); }
     .mobile-toggle[aria-expanded="true"] .menu-line:nth-of-type(2) { opacity: 0; transform: scaleX(.35); }
     .mobile-toggle[aria-expanded="true"] .menu-line:nth-of-type(3) { transform: translateY(-7px) rotate(-45deg); }
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.75,.2,1); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.75,.2,1); }
     .reveal.visible { opacity: 1; transform: none; }
-    .hero-copy, .hero-visual { opacity: 0; transform: translateY(22px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.75,.2,1); }
-    .hero-visual { transform: translateX(24px); transition-delay: .12s; }
+    .hero-copy, .hero-visual { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.75,.2,1); }
+    .hero-visual { transform: translateX(20px); transition-delay: .1s; }
     .is-ready .hero-copy, .is-ready .hero-visual { opacity: 1; transform: none; }
     .service-row[open] .service-plus::after { transform: translate(-50%,-50%) rotate(0); }
-    .service-row[open] .service-plus { background: #E4AB3F; border-color: #E4AB3F; }
+    .service-row[open] .service-plus { background: #1F150C; border-color: #1F150C; color: #E1DCC9; }
+    .dark .service-row[open] .service-plus { background: #E1DCC9; border-color: #E1DCC9; color: #000000; }
+    .service-row[open] .service-plus::before, .service-row[open] .service-plus::after { background: #E1DCC9; }
+    .dark .service-row[open] .service-plus::before, .dark .service-row[open] .service-plus::after { background: #000000; }
     .service-panel { animation: panel-in .25s ease both; }
-    .service-row summary > span:first-child { color: #E4AB3F; font-weight: 700; letter-spacing: .12em; }
-    @media (min-width: 48rem) { .service-row summary { grid-template-columns: 90px minmax(0,1fr) minmax(180px,1fr) 40px; } }
     .timeline-progress { transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.2,.75,.2,1); }
     .timeline-progress.drawn { transform: scaleX(1); }
     .back-to-top { opacity: 0; visibility: hidden; transform: translateY(8px); }
@@ -82,506 +146,626 @@
   </style>
   <script src="script.js" defer></script>
 </head>
-<body>
-  <a href="#main-content" class="fixed -top-20 left-4 z-[200] bg-gold px-4 py-3 font-mono text-xs font-semibold text-navy-deep transition-[top] focus:top-4">Skip to content</a>
+<body class="min-h-screen bg-[#E1DCC9] font-sans text-[#412D15] antialiased dark:bg-[#000000] dark:text-[#E1DCC9]">
+  <div aria-hidden="true" class="pointer-events-none fixed top-0 left-0 z-50 h-[2.5px] w-full bg-transparent">
+    <div data-scroll-progress class="h-full w-0 bg-gradient-to-r from-[#412D15] via-[#1F150C] to-[#000000] transition-[width] duration-150 ease-out dark:from-[#E1DCC9] dark:to-[#E1DCC9]"></div>
+  </div>
 
-  <header class="site-header fixed inset-x-0 top-0 z-50 h-20 border-b border-white/10 text-white transition duration-300" id="top">
-    <div class="section-shell relative z-50 flex h-full items-center justify-between gap-6">
-      <a href="#home" class="flex items-center gap-3" aria-label="Credence Certification Services home">
-        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-paper p-1 shadow-sm" aria-hidden="true">
-          <svg viewBox="0 0 64 64" class="size-full"><path d="M44 16.5A19.5 19.5 0 1 0 44 47.5" fill="none" stroke="#142E50" stroke-width="7" stroke-linecap="round"/><path d="m26 32.5 6.5 6.5 13-15" fill="none" stroke="#C9920F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="grid gap-1 leading-none"><strong class="font-display text-lg tracking-[.12em] uppercase">Credence</strong><small class="font-mono text-[8px] tracking-[.16em] text-gold-light uppercase">Certification Services</small></span>
-      </a>
+  <a href="#main-content" class="fixed -top-20 left-4 z-[200] rounded-lg bg-[#1F150C] px-4 py-3 text-xs font-semibold text-[#E1DCC9] transition-[top] focus:top-4 dark:bg-[#E1DCC9] dark:text-[#000000]">Skip to content</a>
 
-      <nav class="hidden items-center gap-3.5 font-mono text-[11px] tracking-[.02em] uppercase xl:flex" aria-label="Primary navigation">
-        <a class="nav-link relative py-3" href="#home">Home</a><a class="nav-link relative py-3" href="#about">About</a>
-        <div class="relative" data-dropdown>
-          <button type="button" class="nav-link relative inline-flex cursor-pointer items-center gap-1.5 py-3 uppercase" data-dropdown-toggle aria-expanded="false" aria-haspopup="true">Services <span data-dropdown-caret class="text-[9px] text-gold transition-transform duration-200" aria-hidden="true">▾</span></button>
-          <div class="pointer-events-none invisible absolute top-full left-0 z-50 mt-1 w-80 -translate-y-1.5 border border-white/15 bg-navy-deep p-3 text-left normal-case shadow-premium opacity-0 transition duration-200" data-dropdown-panel role="menu">
-            <a href="#services" class="block rounded-md px-3 py-2.5 transition hover:bg-white/5" role="menuitem">
-              <span class="block font-mono text-[10px] tracking-[.12em] text-gold uppercase">Certification portfolio</span>
-              <span class="mt-0.5 block font-display text-base font-semibold tracking-wide text-white uppercase">All Certification Schemes</span>
-            </a>
-            <div class="my-2 border-t border-white/15"></div>
-            <p class="px-3 pt-1 pb-1.5 font-mono text-[10px] tracking-[.12em] text-gold uppercase">Climate, Carbon &amp; Sustainability Assurance</p>
-            <a href="services/cbam-verification/" class="block rounded-md border border-gold/30 bg-navy p-3 transition hover:border-gold hover:bg-navy-medium" role="menuitem">
-              <span class="flex items-center justify-between gap-2">
-                <span class="font-display text-base font-semibold tracking-wide text-white uppercase">CBAM Verification</span>
-                <span class="rounded bg-gold px-1.5 py-0.5 font-mono text-[9px] font-semibold text-navy-deep uppercase">EU / UK</span>
-              </span>
-              <span class="mt-1 block text-xs leading-5 text-white/65">Readiness &amp; pre-verification of embedded emissions for exporters</span>
-            </a>
-            <a href="#services" class="mt-1.5 block rounded-md px-3 py-2 text-xs text-white/75 transition hover:bg-white/5 hover:text-gold-light" role="menuitem">ISO 14064-1/2/3 GHG Verification →</a>
-          </div>
+  <header class="site-header sticky top-0 z-40 w-full border-b border-[#412D15]/25 bg-[#E1DCC9] text-[#412D15] transition-all duration-300 dark:border-[#E1DCC9]/15 dark:bg-[#000000] dark:text-[#E1DCC9]" id="top">
+    <div class="hidden border-b border-[#412D15]/30 bg-[#1F150C] text-[#E1DCC9] sm:block dark:border-[#E1DCC9]/15">
+      <div class="section-shell flex h-9 items-center justify-between text-xs">
+        <div class="flex items-center gap-2">
+          <span class="inline-block h-2 w-2 rounded-full bg-[#E1DCC9] animate-pulse" aria-hidden="true"></span>
+          <span class="font-medium tracking-wide">Independent third-party certification · Impartial &amp; competent</span>
         </div>
-        <a class="nav-link relative py-3" href="#process">Process</a><a class="nav-link relative py-3" href="#who-we-serve">Who we serve</a><a class="nav-link relative py-3" href="#empanelment">Empanelment</a><a class="nav-link relative py-3" href="resources/">Resources</a><a class="nav-link relative py-3" href="#contact">Contact</a>
-        <a href="#contact" class="ml-1 inline-flex min-h-11 items-center gap-3 rounded-lg border border-white/40 px-3.5 transition hover:border-gold hover:bg-gold hover:text-navy-deep">Request a quote <span aria-hidden="true">↗</span></a>
-      </nav>
-
-      <button class="mobile-toggle grid size-11 shrink-0 place-items-center rounded-lg border border-white/25 bg-white/[.04] text-white transition duration-200 hover:border-gold hover:text-gold-light xl:hidden" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation">
-        <span class="menu-label sr-only">Open navigation</span>
-        <span class="relative block h-4 w-6" aria-hidden="true"><i class="menu-line absolute top-0 left-0 block h-0.5 w-6 rounded-full bg-current transition duration-200"></i><i class="menu-line absolute top-[7px] left-0 block h-0.5 w-6 rounded-full bg-current transition duration-200"></i><i class="menu-line absolute top-[14px] left-0 block h-0.5 w-6 rounded-full bg-current transition duration-200"></i></span>
-      </button>
+        <div class="flex items-center gap-5">
+          <a href="tel:+917873112221" class="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-[#E1DCC9]/75">+91 78731 12221</a>
+          <a href="mailto:business@credencecertification.com" class="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-[#E1DCC9]/75">business@credencecertification.com</a>
+        </div>
+      </div>
     </div>
 
-    <nav class="mobile-nav invisible fixed inset-0 z-40 flex -translate-y-3 flex-col overflow-y-auto bg-navy-deep px-5 pt-28 pb-8 opacity-0 transition duration-200 xl:hidden" id="mobile-nav" aria-label="Mobile navigation">
-      <p class="eyebrow mb-3 text-gold">Navigation</p>
-      <div class="grid">
-        <a class="flex items-center justify-between border-b border-white/15 py-3 font-display text-2xl uppercase" href="#home">Home <span class="font-mono text-sm text-gold" aria-hidden="true">→</span></a><a class="flex items-center justify-between border-b border-white/15 py-3 font-display text-2xl uppercase" href="#about">About <span class="font-mono text-sm text-gold" aria-hidden="true">→</span></a>
-        <div class="border-b border-white/15 py-3">
-          <a class="flex items-center justify-between font-display text-2xl uppercase" href="#services">Services <span class="font-mono text-sm text-gold" aria-hidden="true">→</span></a>
-          <div class="mt-2.5 border-l-2 border-gold pl-4">
-            <p class="font-mono text-[10px] tracking-[.12em] text-gold uppercase">Climate, Carbon &amp; Sustainability Assurance</p>
-            <a class="mt-1.5 flex items-center justify-between py-1 font-display text-lg text-white/90 uppercase" href="services/cbam-verification/">CBAM Verification <span class="font-mono text-xs text-gold-light" aria-hidden="true">↗</span></a>
+    <div class="section-shell relative z-50 flex h-16 items-center justify-between gap-3 sm:h-[72px]">
+      <a href="#home" class="flex shrink-0 items-center gap-3" aria-label="Credence Certification Services home">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg border border-[#412D15]/25 bg-[#E1DCC9] p-1 shadow-sm dark:border-[#E1DCC9]/25" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="size-full"><path d="M44 16.5A19.5 19.5 0 1 0 44 47.5" fill="none" stroke="#1F150C" stroke-width="7" stroke-linecap="round"/><path d="m26 32.5 6.5 6.5 13-15" fill="none" stroke="#412D15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="grid gap-0.5 leading-none">
+          <strong class="font-display text-base font-bold tracking-[.06em] uppercase sm:text-lg">Credence</strong>
+          <small class="text-[9px] font-semibold tracking-[.14em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">Certification Services</small>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-0.5 xl:flex" aria-label="Primary navigation">
+        <a class="nav-link active rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-[#412D15]/10 hover:text-[#000000] dark:hover:bg-[#E1DCC9]/10 dark:hover:text-[#E1DCC9]" href="#home">Home</a>
+        <a class="nav-link rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-[#412D15]/10 hover:text-[#000000] dark:hover:bg-[#E1DCC9]/10 dark:hover:text-[#E1DCC9]" href="#about">About</a>
+        <a class="nav-link rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-[#412D15]/10 hover:text-[#000000] dark:hover:bg-[#E1DCC9]/10 dark:hover:text-[#E1DCC9]" href="kalpi/">Kalpi Story</a>
+        <div class="relative" data-dropdown>
+          <button type="button" class="nav-link inline-flex cursor-pointer items-center gap-1 rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-[#412D15]/10 hover:text-[#000000] dark:hover:bg-[#E1DCC9]/10 dark:hover:text-[#E1DCC9]" data-dropdown-toggle aria-expanded="false" aria-haspopup="true">Services <span data-dropdown-caret class="text-[10px] transition-transform duration-200" aria-hidden="true">▾</span></button>
+          <div class="pointer-events-none invisible absolute top-full left-0 z-50 mt-2 w-80 -translate-y-1.5 rounded-xl border border-[#412D15]/25 bg-[#E1DCC9] p-3 text-left shadow-premium opacity-0 transition duration-200 dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]" data-dropdown-panel role="menu">
+            <a href="#services" class="block rounded-lg px-3 py-2.5 transition hover:bg-[#412D15]/10 dark:hover:bg-[#E1DCC9]/10" role="menuitem">
+              <span class="block text-[10px] font-semibold tracking-[.14em] text-[#412D15]/70 uppercase dark:text-[#E1DCC9]/70">Certification portfolio</span>
+              <span class="mt-0.5 block font-display text-sm font-semibold text-[#1F150C] dark:text-[#E1DCC9]">All Certification Schemes</span>
+            </a>
+            <div class="my-2 border-t border-[#412D15]/20 dark:border-[#E1DCC9]/15"></div>
+            <p class="px-3 pt-1 pb-1.5 text-[10px] font-semibold tracking-[.12em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">Climate, Carbon &amp; Sustainability Assurance</p>
+            <a href="services/cbam-verification/" class="block rounded-lg border border-[#412D15]/30 bg-[#1F150C] p-3 text-[#E1DCC9] transition hover:bg-[#000000] dark:border-[#E1DCC9]/25 dark:bg-[#000000] dark:hover:bg-[#E1DCC9] dark:hover:text-[#000000]" role="menuitem">
+              <span class="flex items-center justify-between gap-2">
+                <span class="font-display text-sm font-semibold">CBAM Verification</span>
+                <span class="rounded bg-[#E1DCC9] px-1.5 py-0.5 text-[9px] font-semibold text-[#000000] uppercase">EU / UK</span>
+              </span>
+              <span class="mt-1 block text-xs leading-5 opacity-80">Readiness &amp; pre-verification of embedded emissions for exporters</span>
+            </a>
+            <a href="#services-directory" class="mt-1.5 block rounded-lg px-3 py-2 text-xs font-medium text-[#412D15] transition hover:bg-[#412D15]/10 dark:text-[#E1DCC9]/85 dark:hover:bg-[#E1DCC9]/10" role="menuitem">ISO 14064-1/2/3 GHG Verification →</a>
           </div>
         </div>
-        <a class="flex items-center justify-between border-b border-white/15 py-3 font-display text-2xl uppercase" href="#process">Process <span class="font-mono text-sm text-gold" aria-hidden="true">→</span></a><a class="flex items-center justify-between border-b border-white/15 py-3 font-display text-2xl uppercase" href="#who-we-serve">Who we serve <span class="font-mono text-sm text-gold" aria-hidden="true">→</span></a><a class="flex items-center justify-between border-b border-white/15 py-3 font-display text-2xl uppercase" href="#empanelment">Empanelment <span class="font-mono text-sm text-gold" aria-hidden="true">→</span></a><a class="flex items-center justify-between border-b border-white/15 py-3 font-display text-2xl uppercase" href="resources/">Resources <span class="font-mono text-sm text-gold" aria-hidden="true">→</span></a><a class="flex items-center justify-between border-b border-white/15 py-3 font-display text-2xl uppercase" href="#contact">Contact <span class="font-mono text-sm text-gold" aria-hidden="true">→</span></a>
+        <a class="nav-link rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-[#412D15]/10 hover:text-[#000000] dark:hover:bg-[#E1DCC9]/10 dark:hover:text-[#E1DCC9]" href="#process">Process</a>
+        <a class="nav-link rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-[#412D15]/10 hover:text-[#000000] dark:hover:bg-[#E1DCC9]/10 dark:hover:text-[#E1DCC9]" href="#who-we-serve">Who we serve</a>
+        <a class="nav-link rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-[#412D15]/10 hover:text-[#000000] dark:hover:bg-[#E1DCC9]/10 dark:hover:text-[#E1DCC9]" href="#empanelment">Empanelment</a>
+        <a class="nav-link rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-[#412D15]/10 hover:text-[#000000] dark:hover:bg-[#E1DCC9]/10 dark:hover:text-[#E1DCC9]" href="resources/">Resources</a>
+      </nav>
+
+      <div class="hidden items-center gap-2 xl:flex">
+        <div role="group" aria-label="Theme mode switcher" class="inline-flex items-center rounded-full border border-[#412D15]/30 bg-[#1F150C]/10 p-1 shadow-inner dark:border-[#E1DCC9]/25 dark:bg-[#1F150C]">
+          <button type="button" data-theme-btn="light" aria-pressed="true" title="Light Mode" class="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold transition-all duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <span>Light</span>
+          </button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark Mode" class="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold transition-all duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>Dark</span>
+          </button>
+        </div>
+        <a href="#contact" class="inline-flex h-9 items-center justify-center rounded-lg border border-[#412D15] bg-transparent px-3.5 text-xs font-semibold text-[#412D15] transition-all duration-200 hover:bg-[#412D15] hover:text-[#E1DCC9] dark:border-[#E1DCC9]/65 dark:text-[#E1DCC9] dark:hover:bg-[#E1DCC9] dark:hover:text-[#000000]">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-2 xl:hidden">
+        <div role="group" aria-label="Theme mode switcher" class="inline-flex items-center rounded-full border border-[#412D15]/30 bg-[#1F150C]/10 p-1 shadow-inner dark:border-[#E1DCC9]/25 dark:bg-[#1F150C]">
+          <button type="button" data-theme-btn="light" aria-pressed="true" title="Light Mode" class="inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold transition-all duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+            <span class="hidden sm:inline">Light</span>
+          </button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark Mode" class="inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold transition-all duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span class="hidden sm:inline">Dark</span>
+          </button>
+        </div>
+        <button class="mobile-toggle grid size-9 shrink-0 place-items-center rounded-lg border border-[#412D15] bg-transparent text-[#412D15] transition duration-200 hover:bg-[#412D15] hover:text-[#E1DCC9] dark:border-[#E1DCC9]/65 dark:text-[#E1DCC9] dark:hover:bg-[#E1DCC9] dark:hover:text-[#000000]" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation">
+          <span class="menu-label sr-only">Open navigation</span>
+          <span class="relative block h-4 w-5" aria-hidden="true"><i class="menu-line absolute top-0 left-0 block h-0.5 w-5 rounded-full bg-current transition duration-200"></i><i class="menu-line absolute top-[7px] left-0 block h-0.5 w-5 rounded-full bg-current transition duration-200"></i><i class="menu-line absolute top-[14px] left-0 block h-0.5 w-5 rounded-full bg-current transition duration-200"></i></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav invisible fixed inset-0 z-40 flex -translate-y-3 flex-col overflow-y-auto bg-[#E1DCC9] px-5 pt-24 pb-8 text-[#412D15] opacity-0 transition duration-200 dark:bg-[#000000] dark:text-[#E1DCC9] xl:hidden" id="mobile-nav" aria-label="Mobile navigation">
+      <p class="eyebrow mb-3 text-[#412D15]/75 dark:text-[#E1DCC9]/75">Navigation</p>
+      <div class="grid">
+        <a class="flex items-center justify-between border-b border-[#412D15]/20 py-3 font-display text-xl font-semibold dark:border-[#E1DCC9]/15" href="#home">Home <span>→</span></a>
+        <a class="flex items-center justify-between border-b border-[#412D15]/20 py-3 font-display text-xl font-semibold dark:border-[#E1DCC9]/15" href="#about">About <span>→</span></a>
+        <a class="flex items-center justify-between border-b border-[#412D15]/20 py-3 font-display text-xl font-semibold dark:border-[#E1DCC9]/15" href="kalpi/">Kalpi Story <span>→</span></a>
+        <div class="border-b border-[#412D15]/20 py-3 dark:border-[#E1DCC9]/15">
+          <a class="flex items-center justify-between font-display text-xl font-semibold" href="#services">Services <span>→</span></a>
+          <div class="mt-2.5 border-l-2 border-[#1F150C] pl-4 dark:border-[#E1DCC9]">
+            <p class="text-[11px] font-semibold tracking-[.12em] uppercase opacity-75">Climate, Carbon &amp; Sustainability Assurance</p>
+            <a class="mt-1.5 flex items-center justify-between py-1 font-display text-base font-semibold" href="services/cbam-verification/">CBAM Verification <span>↗</span></a>
+          </div>
+        </div>
+        <a class="flex items-center justify-between border-b border-[#412D15]/20 py-3 font-display text-xl font-semibold dark:border-[#E1DCC9]/15" href="#process">Process <span>→</span></a>
+        <a class="flex items-center justify-between border-b border-[#412D15]/20 py-3 font-display text-xl font-semibold dark:border-[#E1DCC9]/15" href="#who-we-serve">Who we serve <span>→</span></a>
+        <a class="flex items-center justify-between border-b border-[#412D15]/20 py-3 font-display text-xl font-semibold dark:border-[#E1DCC9]/15" href="#empanelment">Empanelment <span>→</span></a>
+        <a class="flex items-center justify-between border-b border-[#412D15]/20 py-3 font-display text-xl font-semibold dark:border-[#E1DCC9]/15" href="resources/">Resources <span>→</span></a>
+        <a class="flex items-center justify-between border-b border-[#412D15]/20 py-3 font-display text-xl font-semibold dark:border-[#E1DCC9]/15" href="#contact">Contact <span>→</span></a>
       </div>
       <div class="mt-7 grid grid-cols-2 gap-3">
-        <a class="inline-flex min-h-12 items-center justify-center rounded-lg border border-gold bg-gold px-3 font-mono text-[11px] font-semibold text-navy-deep uppercase" href="tel:+917873112221">Call now</a>
-        <a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#25D366] bg-[#25D366] px-3 font-mono text-[11px] font-semibold text-white uppercase" href="https://wa.me/917873112221?text=Hello%20Credence%20Certification%20Services%2C%20I%20would%20like%20to%20discuss%20certification." target="_blank" rel="noopener noreferrer"><svg class="size-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.447 4.434-9.884 9.888-9.884a9.81 9.81 0 0 1 7.021 2.91 9.81 9.81 0 0 1 2.898 7.027c-.003 5.45-4.445 9.887-9.884 9.887m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.304-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413Z"/></svg>WhatsApp</a>
+        <a class="btn-light-primary" href="tel:+917873112221">Call now</a>
+        <a class="btn-light-outline" href="https://wa.me/917873112221?text=Hello%20Credence%20Certification%20Services%2C%20I%20would%20like%20to%20discuss%20certification." target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
     </nav>
   </header>
 
   <main id="main-content">
-    <section class="relative overflow-hidden bg-navy-deep pt-28 text-white sm:pt-32 lg:min-h-[760px] lg:pt-36" id="home" aria-labelledby="hero-title">
-      <div class="absolute top-0 right-0 h-[420px] w-[420px] translate-x-1/2 -translate-y-1/2 rounded-full border-[56px] border-white/[.035]" aria-hidden="true"></div>
-      <div class="section-shell relative grid items-center gap-16 lg:grid-cols-[1.08fr_.92fr] lg:gap-20">
+    <section class="relative overflow-hidden border-b border-[#412D15]/30 bg-[#1F150C] bg-gradient-to-br from-[#1F150C] via-[#1F150C] to-[#000000] pt-14 text-[#E1DCC9] sm:pt-20" id="home" aria-labelledby="hero-title">
+      <div class="section-shell relative grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
         <div class="hero-copy max-w-3xl">
-          <p class="eyebrow flex max-w-2xl items-center gap-3 text-gold"><span class="h-px w-10 bg-gold"></span>Independent third-party certification</p>
-          <h1 id="hero-title" class="mt-7 font-display text-[42px] leading-[.98] font-semibold tracking-[-.045em] uppercase sm:text-[52px] md:text-[64px] xl:text-[88px]">Certification you can <span class="text-gold">trust.</span><br>Standards you can stand on.</h1>
-          <p class="mt-7 max-w-2xl text-[17px] leading-8 text-white/65 sm:text-lg">Credence Certification Services provides independent certification, verification and assessment services across quality, food safety, environment, energy and climate—with complete impartiality.</p>
-          <div class="mt-9 flex flex-wrap gap-3"><a class="primary-button" href="#contact">Get certified <span aria-hidden="true">↗</span></a><a class="secondary-button" href="#services">Explore services <span aria-hidden="true">↓</span></a></div>
-          <a href="tel:+917873112221" class="mt-8 inline-flex items-center gap-4 border-l-2 border-gold pl-4"><span class="font-mono text-[10px] tracking-[.08em] text-white/40 uppercase">Talk to our team</span><strong class="text-sm text-gold-light">+91 78731 12221</strong></a>
+          <p class="eyebrow flex items-center gap-3 text-[#E1DCC9]/80"><span class="h-px w-10 bg-[#E1DCC9]/60"></span>Independent third-party certification</p>
+          <h1 id="hero-title" class="mt-6 font-display text-[40px] leading-[1.06] font-bold tracking-[-0.035em] sm:text-[56px] lg:text-[68px]">Certification you can trust.<br><span class="text-[#E1DCC9]/80">Standards you can stand on.</span></h1>
+          <p class="mt-6 max-w-2xl text-[16px] leading-[1.66] text-[#E1DCC9]/85 sm:text-lg">Credence Certification Services provides independent certification, verification and assessment services across quality, food safety, environment, energy and climate—with complete impartiality.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a class="btn-dark-primary" href="#contact">Get certified <span aria-hidden="true">↗</span></a>
+            <a class="btn-dark-outline" href="#services">Explore services <span aria-hidden="true">↓</span></a>
+          </div>
+          <a href="tel:+917873112221" class="mt-8 inline-flex items-center gap-4 border-l-2 border-[#E1DCC9]/60 pl-4">
+            <span class="text-[11px] font-semibold tracking-[.1em] text-[#E1DCC9]/65 uppercase">Talk to our team</span>
+            <strong class="text-sm font-semibold text-[#E1DCC9]">+91 78731 12221</strong>
+          </a>
         </div>
 
         <div class="hero-visual">
-          <div class="relative border border-white/20 bg-navy p-3 shadow-premium">
-            <div class="flex items-center justify-between border-b border-white/15 px-1 pb-3 font-mono text-[9px] tracking-[.12em] text-white/40 uppercase"><span>CCS / Brand assurance</span><span class="text-gold">Independent CB</span></div>
-            <img src="assets/credence-brand.jpg" width="1241" height="1280" alt="Credence Certification Services Pvt. Ltd. — official logo" class="mt-3 max-h-[380px] w-full bg-[#F8F7F3] object-contain p-4">
-            <div class="mt-3 flex items-center gap-4 bg-paper px-4 py-4 text-navy-deep sm:px-5">
-              <span class="grid size-11 shrink-0 place-items-center rounded-full border border-navy-deep/25 bg-gold text-lg font-bold" aria-hidden="true">✓</span>
-              <div><p class="font-mono text-[9px] tracking-[.12em] text-slate-copy uppercase">Operating principle</p><p class="mt-1 font-display text-xl leading-tight font-semibold uppercase sm:text-2xl">Independent. Impartial. Competent.</p></div>
+          <div class="relative rounded-2xl border border-[#E1DCC9]/25 bg-[#1F150C] p-4 shadow-premium">
+            <div class="flex items-center justify-between border-b border-[#E1DCC9]/15 px-1 pb-3 text-[11px] font-semibold tracking-[.12em] text-[#E1DCC9]/70 uppercase">
+              <span>CCS / Brand assurance</span>
+              <span class="text-[#E1DCC9]">Independent CB</span>
             </div>
-            <span class="absolute -inset-3 -z-10 border border-gold/70" aria-hidden="true"></span>
+            <img src="assets/credence-brand.jpg" width="1241" height="1280" alt="Credence Certification Services Pvt. Ltd. — official logo" class="mt-3 max-h-[360px] w-full rounded-xl bg-[#E1DCC9] object-contain p-4">
+            <div class="mt-3 flex items-center gap-4 rounded-xl bg-[#E1DCC9] px-4 py-4 text-[#412D15] sm:px-5">
+              <span class="grid size-11 shrink-0 place-items-center rounded-full bg-[#1F150C] text-base font-bold text-[#E1DCC9]" aria-hidden="true">✓</span>
+              <div>
+                <p class="text-[10px] font-semibold tracking-[.12em] text-[#412D15]/75 uppercase">Operating principle</p>
+                <p class="mt-0.5 font-display text-lg leading-tight font-semibold text-[#1F150C] sm:text-xl">Independent. Impartial. Competent.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="section-shell mt-14 pb-8 lg:mt-16">
-        <div class="grid gap-5 border-y border-white/15 py-5 lg:grid-cols-[150px_1fr] lg:items-center">
-          <span class="eyebrow text-gold">Certification portfolio</span>
-          <ul class="flex flex-wrap gap-x-7 gap-y-3 font-mono text-[11px] tracking-[.06em] text-white/55 uppercase"><li>ISO 9001</li><li>FSSC 22000</li><li>ISO 50001</li><li>ISO 14001</li><li>ISO 45001</li><li>GHG verification</li><li><a href="services/cbam-verification/" class="text-gold-light transition hover:underline">CBAM Readiness</a></li></ul>
+      <div class="mt-14 border-t border-[#E1DCC9]/20 bg-[#000000] py-5">
+        <div class="section-shell grid gap-4 lg:grid-cols-[180px_1fr] lg:items-center">
+          <span class="eyebrow text-[#E1DCC9]/75">Certification portfolio</span>
+          <ul class="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium tracking-[.06em] text-[#E1DCC9]/85 uppercase">
+            <li>ISO 9001</li><li>FSSC 22000</li><li>ISO 50001</li><li>ISO 14001</li><li>ISO 45001</li><li>GHG verification</li>
+            <li><a href="services/cbam-verification/" class="font-semibold text-[#E1DCC9] underline decoration-[#E1DCC9]/50 underline-offset-4 transition hover:text-[#E1DCC9]/75">CBAM Readiness</a></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section-pad relative overflow-hidden bg-paper" id="about" aria-labelledby="about-title">
-      <div class="pointer-events-none absolute -top-40 -right-40 size-[34rem] rounded-full border-[72px] border-navy-deep/[.025]" aria-hidden="true"></div>
-      <div class="section-shell relative">
+    <section class="section-pad border-b border-[#412D15]/20 bg-[#E1DCC9] dark:border-[#E1DCC9]/15 dark:bg-[#000000]" id="about" aria-labelledby="about-title">
+      <div class="section-shell">
         <header class="reveal text-center">
-          <p class="eyebrow text-gold">About Credence</p>
-          <h2 class="section-heading" id="about-title">Built to protect the value of every decision.</h2>
+          <p class="eyebrow text-[#412D15]/75 dark:text-[#E1DCC9]/75">About Credence</p>
+          <h2 class="section-heading text-[#412D15] dark:text-[#E1DCC9]" id="about-title">Built to protect the value of every decision.</h2>
           <p class="section-intro">Credibility depends on who audits, who reviews and who makes the final certification decision.</p>
         </header>
 
         <div class="mt-12 grid items-start gap-10 lg:mt-16 lg:grid-cols-[.78fr_1.22fr] lg:gap-14 xl:gap-20">
-          <aside class="reveal relative overflow-hidden bg-navy-deep p-7 text-white shadow-premium sm:p-10 lg:sticky lg:top-28">
-            <div class="absolute -right-24 -bottom-24 size-64 rounded-full border-[38px] border-white/[.035]" aria-hidden="true"></div>
-            <div class="flex items-center justify-between border-b border-white/15 pb-5">
-              <p class="eyebrow text-gold">The assurance charter</p>
-              <span class="font-mono text-[10px] tracking-[.12em] text-white/35">CCS / 01</span>
+          <aside class="reveal relative overflow-hidden rounded-2xl border border-[#412D15]/25 bg-[#1F150C] p-7 text-[#E1DCC9] shadow-premium sm:p-10 lg:sticky lg:top-28 dark:border-[#E1DCC9]/20">
+            <div class="flex items-center justify-between border-b border-[#E1DCC9]/20 pb-5">
+              <p class="eyebrow text-[#E1DCC9]/80">The assurance charter</p>
+              <span class="text-xs font-semibold tracking-[.12em] text-[#E1DCC9]/60">CCS / 01</span>
             </div>
 
             <div class="mt-9 flex items-center gap-6" aria-hidden="true">
-              <span class="grid size-24 shrink-0 place-items-center rounded-2xl bg-paper p-2.5 shadow-lg sm:size-28">
-                <svg viewBox="0 0 64 64" class="size-full"><path d="M44 16.5A19.5 19.5 0 1 0 44 47.5" fill="none" stroke="#142E50" stroke-width="6.5" stroke-linecap="round"/><path d="m26 32.5 6.5 6.5 13-15" fill="none" stroke="#C9920F" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="grid size-24 shrink-0 place-items-center rounded-2xl bg-[#E1DCC9] p-2.5 shadow-lg sm:size-28">
+                <svg viewBox="0 0 64 64" class="size-full"><path d="M44 16.5A19.5 19.5 0 1 0 44 47.5" fill="none" stroke="#1F150C" stroke-width="6.5" stroke-linecap="round"/><path d="m26 32.5 6.5 6.5 13-15" fill="none" stroke="#412D15" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
-              <span class="h-px flex-1 bg-gradient-to-r from-gold to-transparent"></span>
+              <span class="h-px flex-1 bg-gradient-to-r from-[#E1DCC9]/70 to-transparent"></span>
             </div>
 
-            <blockquote class="mt-10 max-w-md font-display text-[30px] leading-[1.08] font-semibold tracking-[-.025em] uppercase sm:text-[38px]">“Our independence is what makes our certificate mean something.”</blockquote>
+            <blockquote class="mt-9 font-display text-[26px] leading-[1.15] font-semibold sm:text-[32px]">“Our independence is what makes our certificate mean something.”</blockquote>
 
-            <div class="mt-10 border-l-2 border-gold pl-5">
-              <p class="font-mono text-[9px] tracking-[.14em] text-white/40 uppercase">What remains separate</p>
-              <p class="mt-2 text-sm leading-6 text-white/70">Consulting, advisory and implementation support are never provided to organisations we certify.</p>
+            <div class="mt-9 border-l-2 border-[#E1DCC9]/60 pl-5">
+              <p class="text-[11px] font-semibold tracking-[.14em] text-[#E1DCC9]/65 uppercase">What remains separate</p>
+              <p class="mt-2 text-sm leading-6 text-[#E1DCC9]/85">Consulting, advisory and implementation support are never provided to organisations we certify.</p>
             </div>
           </aside>
 
           <div>
-            <p class="reveal max-w-3xl text-xl leading-9 text-navy-deep sm:text-2xl sm:leading-10">Credence Certification Services is an independent Certification Body providing accredited third-party certification, verification and assessment services across quality, food safety, environment, energy and social-compliance domains.</p>
+            <p class="reveal max-w-3xl text-lg leading-8 font-medium text-[#1F150C] sm:text-xl sm:leading-9 dark:text-[#E1DCC9]">Credence Certification Services is an independent Certification Body providing accredited third-party certification, verification and assessment services across quality, food safety, environment, energy and social-compliance domains.</p>
 
-            <div class="mt-10 grid border-t border-l border-navy-deep/20 sm:grid-cols-2">
-              <article class="reveal group relative min-h-64 border-r border-b border-navy-deep/20 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-premium sm:p-7">
-                <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true"></span>
-                <div class="flex items-center justify-between"><span class="font-mono text-[12px] font-semibold tracking-[.08em] text-gold uppercase sm:text-[13px]">IND / Independence</span><span class="font-mono text-xs text-navy-deep/25">01</span></div>
-                <h3 class="mt-10 font-display text-3xl leading-none font-semibold uppercase">No conflicted advice.</h3>
-                <p class="mt-4 text-[15px] leading-7 text-slate-copy">We do not provide consulting, advisory or implementation support to any organisation we certify.</p>
+            <div class="mt-10 grid gap-5 sm:grid-cols-2">
+              <article class="reveal rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-6 shadow-sm transition duration-300 hover:-translate-y-0.5 sm:p-7 dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+                <div class="flex items-center justify-between"><span class="text-xs font-semibold tracking-[.08em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">IND / Independence</span><span class="text-xs opacity-40">01</span></div>
+                <h3 class="mt-6 font-display text-2xl font-semibold text-[#1F150C] dark:text-[#E1DCC9]">No conflicted advice.</h3>
+                <p class="mt-3 text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">We do not provide consulting, advisory or implementation support to any organisation we certify.</p>
               </article>
 
-              <article class="reveal group relative min-h-64 border-r border-b border-navy-deep/20 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-premium sm:p-7">
-                <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true"></span>
-                <div class="flex items-center justify-between"><span class="font-mono text-[12px] font-semibold tracking-[.08em] text-gold uppercase sm:text-[13px]">CMP / Competence</span><span class="font-mono text-xs text-navy-deep/25">02</span></div>
-                <h3 class="mt-10 font-display text-3xl leading-none font-semibold uppercase">Qualified judgement.</h3>
-                <p class="mt-4 text-[15px] leading-7 text-slate-copy">Lead Auditors and technical reviewers are assessed against documented competence criteria.</p>
+              <article class="reveal rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-6 shadow-sm transition duration-300 hover:-translate-y-0.5 sm:p-7 dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+                <div class="flex items-center justify-between"><span class="text-xs font-semibold tracking-[.08em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">CMP / Competence</span><span class="text-xs opacity-40">02</span></div>
+                <h3 class="mt-6 font-display text-2xl font-semibold text-[#1F150C] dark:text-[#E1DCC9]">Qualified judgement.</h3>
+                <p class="mt-3 text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">Lead Auditors and technical reviewers are assessed against documented competence criteria.</p>
               </article>
 
-              <article class="reveal group relative min-h-64 border-r border-b border-navy-deep/20 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-premium sm:p-7">
-                <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true"></span>
-                <div class="flex items-center justify-between"><span class="font-mono text-[12px] font-semibold tracking-[.08em] text-gold uppercase sm:text-[13px]">IMP / Impartiality</span><span class="font-mono text-xs text-navy-deep/25">03</span></div>
-                <h3 class="mt-10 font-display text-3xl leading-none font-semibold uppercase">Decisions protected.</h3>
-                <p class="mt-4 text-[15px] leading-7 text-slate-copy">An independent committee protects every certification decision from commercial influence.</p>
+              <article class="reveal rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-6 shadow-sm transition duration-300 hover:-translate-y-0.5 sm:p-7 dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+                <div class="flex items-center justify-between"><span class="text-xs font-semibold tracking-[.08em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">IMP / Impartiality</span><span class="text-xs opacity-40">03</span></div>
+                <h3 class="mt-6 font-display text-2xl font-semibold text-[#1F150C] dark:text-[#E1DCC9]">Decisions protected.</h3>
+                <p class="mt-3 text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">An independent committee protects every certification decision from commercial influence.</p>
               </article>
 
-              <article class="reveal group relative min-h-64 border-r border-b border-navy-deep/20 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-premium sm:p-7">
-                <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true"></span>
-                <div class="flex items-center justify-between"><span class="font-mono text-[12px] font-semibold tracking-[.08em] text-gold uppercase sm:text-[13px]">ACC / Accessibility</span><span class="font-mono text-xs text-navy-deep/25">04</span></div>
-                <h3 class="mt-10 font-display text-3xl leading-none font-semibold uppercase">Built for access.</h3>
-                <p class="mt-4 text-[15px] leading-7 text-slate-copy">Our systems serve enterprises, FPOs, MSMEs, agri-processors and export-oriented producers.</p>
+              <article class="reveal rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-6 shadow-sm transition duration-300 hover:-translate-y-0.5 sm:p-7 dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+                <div class="flex items-center justify-between"><span class="text-xs font-semibold tracking-[.08em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">ACC / Accessibility</span><span class="text-xs opacity-40">04</span></div>
+                <h3 class="mt-6 font-display text-2xl font-semibold text-[#1F150C] dark:text-[#E1DCC9]">Built for access.</h3>
+                <p class="mt-3 text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">Our systems serve enterprises, FPOs, MSMEs, agri-processors and export-oriented producers.</p>
               </article>
             </div>
           </div>
         </div>
 
-        <article class="reveal mt-12 overflow-hidden border border-navy-deep/20 bg-white shadow-premium lg:mt-16">
-          <div class="grid grid-cols-[8px_1fr]">
-            <div class="bg-gold" aria-hidden="true"></div>
-            <div class="grid gap-8 p-6 sm:p-8 md:grid-cols-[minmax(210px,.72fr)_1fr] md:items-start lg:grid-cols-[minmax(240px,.72fr)_minmax(0,.72fr)_minmax(0,1.2fr)] lg:gap-10 lg:p-10 xl:gap-14 xl:p-12">
-              <figure class="group relative mx-auto w-full max-w-sm overflow-hidden border border-navy-deep/15 bg-navy-deep shadow-lg md:row-span-2 md:mx-0 md:max-w-none lg:row-span-1">
-                <img src="assets/founder-jeevan-sangram-dash-portrait.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Portrait of Jeevan Sangram Dash, Founder and Chief Executive of Credence Certification Services" class="aspect-[4/5] w-full object-cover object-top transition duration-500 group-hover:scale-[1.015]">
-                <figcaption class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-navy-deep via-navy-deep/80 to-transparent px-4 pt-12 pb-4 font-mono text-[9px] tracking-[.1em] text-white/65 uppercase"><span>Founder portrait</span><span class="text-gold">CCS / Leadership</span></figcaption>
-              </figure>
+        <article class="reveal mt-12 overflow-hidden rounded-2xl border border-[#412D15]/25 bg-[#1F150C]/[0.06] shadow-sm lg:mt-16 dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+          <div class="grid gap-8 p-6 sm:p-8 md:grid-cols-[minmax(210px,.72fr)_1fr] md:items-start lg:grid-cols-[minmax(240px,.72fr)_minmax(0,.72fr)_minmax(0,1.2fr)] lg:gap-10 lg:p-10 xl:gap-14 xl:p-12">
+            <figure class="group relative mx-auto w-full max-w-sm overflow-hidden rounded-xl border border-[#412D15]/25 bg-[#1F150C] md:row-span-2 md:mx-0 md:max-w-none lg:row-span-1 dark:border-[#E1DCC9]/20">
+              <img src="assets/founder-jeevan-sangram-dash-portrait.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Portrait of Jeevan Sangram Dash, Founder and Chief Executive of Credence Certification Services" class="aspect-[4/5] w-full object-cover object-top transition duration-500 group-hover:scale-[1.015]">
+              <figcaption class="flex items-center justify-between border-t border-[#E1DCC9]/15 bg-[#1F150C] px-4 py-3 text-[10px] font-semibold tracking-[.1em] text-[#E1DCC9] uppercase"><span>Founder portrait</span><span>CCS / Leadership</span></figcaption>
+            </figure>
 
-              <div class="min-w-0">
-                <p class="eyebrow text-gold">Leadership</p>
-                <p class="mt-5 font-mono text-[10px] tracking-[.12em] text-slate-copy uppercase">Founder &amp; Chief Executive</p>
-                <h3 class="mt-4 font-display text-[40px] leading-[.95] font-semibold tracking-[-.04em] uppercase sm:text-5xl">Jeevan<br>Sangram Dash</h3>
+            <div class="min-w-0">
+              <p class="eyebrow text-[#412D15]/75 dark:text-[#E1DCC9]/75">Leadership</p>
+              <p class="mt-4 text-xs font-semibold tracking-[.1em] text-[#412D15]/70 uppercase dark:text-[#E1DCC9]/70">Founder &amp; Chief Executive</p>
+              <h3 class="mt-3 font-display text-[36px] leading-[1.02] font-bold text-[#1F150C] sm:text-4xl dark:text-[#E1DCC9]">Jeevan<br>Sangram Dash</h3>
 
-                <div class="mt-7 flex items-end gap-4 border-t border-navy-deep/20 pt-5">
-                  <p class="font-display text-6xl leading-none font-semibold tracking-[-.05em] text-gold">21</p>
-                  <p class="max-w-40 pb-1 font-mono text-[10px] leading-5 tracking-[.08em] text-navy-deep/60 uppercase">Years of cross-industry experience</p>
-                </div>
+              <div class="mt-7 flex items-end gap-4 border-t border-[#412D15]/20 pt-5 dark:border-[#E1DCC9]/20">
+                <p class="font-display text-5xl leading-none font-bold text-[#1F150C] dark:text-[#E1DCC9]">21</p>
+                <p class="max-w-40 pb-1 text-xs leading-5 font-medium tracking-[.06em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">Years of cross-industry experience</p>
               </div>
+            </div>
 
-              <div class="border-t border-navy-deep/20 pt-7 text-[15px] leading-7 text-slate-copy sm:text-[16px] sm:leading-8 md:col-start-2 lg:col-start-3 lg:row-start-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-                <p>Jeevan Sangram Dash brings 21 years of professional experience in Management Consulting, Corporate Governance, Strategic Planning, Financial Analysis and Business Systems Leadership.</p>
-                <p class="mt-4">His work has been recognised by government institutions, the World Trade Centre and private industry. This experience underpins CCS's approach: understanding how organisations operate, not checklist compliance.</p>
-              </div>
+            <div class="border-t border-[#412D15]/20 pt-7 text-[15px] leading-[1.66] text-[#412D15]/85 md:col-start-2 lg:col-start-3 lg:row-start-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10 dark:border-[#E1DCC9]/20 dark:text-[#E1DCC9]/85">
+              <p>Jeevan Sangram Dash brings 21 years of professional experience in Management Consulting, Corporate Governance, Strategic Planning, Financial Analysis and Business Systems Leadership.</p>
+              <p class="mt-4">His work has been recognised by government institutions, the World Trade Centre and private industry. This experience underpins CCS's approach: understanding how organisations operate, not checklist compliance.</p>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="bg-navy-deep py-16 text-white md:py-20 lg:py-24">
+    <section class="border-b border-[#412D15]/30 bg-[#1F150C] py-16 text-[#E1DCC9] md:py-20 lg:py-24">
       <div class="section-shell">
-        <header class="reveal text-center"><p class="eyebrow text-gold">Assurance in practice</p><h2 class="section-heading text-white">Evidence lives in the field.</h2></header>
-        <div class="mt-12 grid items-stretch gap-px bg-white/15 md:mt-14 md:grid-cols-2">
-          <figure class="reveal grid h-full min-w-0 grid-rows-[auto_1fr] bg-navy"><div class="group aspect-[4/3] overflow-hidden sm:aspect-[16/10]"><img src="assets/food-safety-audit.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="Independent auditor reviewing food-safety processes with an Indian production team" class="h-full w-full object-cover grayscale-[20%] transition duration-700 group-hover:scale-[1.035] group-hover:grayscale-0"></div><figcaption class="border-t border-white/15 p-6 sm:p-7"><span class="gold-label">FS / 22000</span><p class="mt-3 max-w-xl font-display text-2xl leading-[1.12] font-semibold uppercase sm:text-3xl">Food-safety systems observed where they operate.</p></figcaption></figure>
-          <figure class="reveal grid h-full min-w-0 grid-rows-[auto_1fr] bg-navy"><div class="group aspect-[4/3] overflow-hidden sm:aspect-[16/10]"><img src="assets/energy-audit.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="Engineers reviewing energy performance at an Indian industrial facility" class="h-full w-full object-cover grayscale-[20%] transition duration-700 group-hover:scale-[1.035] group-hover:grayscale-0"></div><figcaption class="border-t border-white/15 p-6 sm:p-7"><span class="gold-label">EN / 50001</span><p class="mt-3 max-w-xl font-display text-2xl leading-[1.12] font-semibold uppercase sm:text-3xl">Energy performance assessed against measurable evidence.</p></figcaption></figure>
+        <header class="reveal text-center">
+          <p class="eyebrow text-[#E1DCC9]/80">Assurance in practice</p>
+          <h2 class="section-heading text-[#E1DCC9]">Evidence lives in the field.</h2>
+        </header>
+        <div class="mt-12 grid items-stretch gap-5 md:mt-14 md:grid-cols-2">
+          <figure class="reveal grid h-full min-w-0 grid-rows-[auto_1fr] overflow-hidden rounded-2xl border border-[#E1DCC9]/20 bg-[#000000]">
+            <div class="group aspect-[4/3] overflow-hidden sm:aspect-[16/10]"><img src="assets/food-safety-audit.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="Independent auditor reviewing food-safety processes with an Indian production team" class="h-full w-full object-cover grayscale-[20%] transition duration-700 group-hover:scale-[1.035] group-hover:grayscale-0"></div>
+            <figcaption class="border-t border-[#E1DCC9]/15 p-6 sm:p-7"><span class="text-xs font-semibold tracking-[.12em] text-[#E1DCC9]/75 uppercase">FS / 22000</span><p class="mt-3 max-w-xl font-display text-2xl leading-[1.15] font-semibold text-[#E1DCC9]">Food-safety systems observed where they operate.</p></figcaption>
+          </figure>
+          <figure class="reveal grid h-full min-w-0 grid-rows-[auto_1fr] overflow-hidden rounded-2xl border border-[#E1DCC9]/20 bg-[#000000]">
+            <div class="group aspect-[4/3] overflow-hidden sm:aspect-[16/10]"><img src="assets/energy-audit.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="Engineers reviewing energy performance at an Indian industrial facility" class="h-full w-full object-cover grayscale-[20%] transition duration-700 group-hover:scale-[1.035] group-hover:grayscale-0"></div>
+            <figcaption class="border-t border-[#E1DCC9]/15 p-6 sm:p-7"><span class="text-xs font-semibold tracking-[.12em] text-[#E1DCC9]/75 uppercase">EN / 50001</span><p class="mt-3 max-w-xl font-display text-2xl leading-[1.15] font-semibold text-[#E1DCC9]">Energy performance assessed against measurable evidence.</p></figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="section-pad bg-white" id="services" aria-labelledby="services-title">
+    <section class="section-pad border-b border-[#412D15]/20 bg-[#1F150C]/[0.06] dark:border-[#E1DCC9]/15 dark:bg-[#1F150C]" id="services" aria-labelledby="services-title">
       <div class="section-shell">
-        <header class="reveal text-center"><p class="eyebrow text-gold">Certification portfolio</p><h2 class="section-heading" id="services-title">Standards, made useful.</h2><p class="section-intro">Select a service area or scheme below to understand what it covers and where it fits.</p></header>
+        <header class="reveal text-center">
+          <p class="eyebrow text-[#412D15]/75 dark:text-[#E1DCC9]/75">Certification portfolio</p>
+          <h2 class="section-heading text-[#412D15] dark:text-[#E1DCC9]" id="services-title">Standards, made useful.</h2>
+          <p class="section-intro">Select a service area or scheme below to understand what it covers and where it fits.</p>
+        </header>
 
-        <div class="mt-12 grid gap-px border border-navy-deep/20 bg-navy-deep/15 md:grid-cols-2 xl:grid-cols-4">
-          <article class="reveal group relative flex flex-col justify-between bg-navy-deep p-6 text-white transition duration-300 hover:-translate-y-0.5 sm:p-7">
-            <span class="absolute inset-x-0 top-0 h-1 bg-gold" aria-hidden="true"></span>
+        <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <article class="reveal relative flex flex-col justify-between rounded-2xl border border-[#412D15]/30 bg-[#1F150C] p-6 text-[#E1DCC9] shadow-sm transition duration-300 hover:-translate-y-0.5 sm:p-7 dark:border-[#E1DCC9]/25 dark:bg-[#000000]">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[10px] tracking-[.12em] text-gold uppercase">Climate &amp; Carbon</span>
-                <span class="rounded bg-gold px-2 py-0.5 font-mono text-[9px] font-semibold text-navy-deep uppercase">New</span>
+                <span class="text-[11px] font-semibold tracking-[.12em] text-[#E1DCC9]/75 uppercase">Climate &amp; Carbon</span>
+                <span class="rounded-full bg-[#E1DCC9] px-2.5 py-0.5 text-[10px] font-semibold text-[#000000] uppercase">New</span>
               </div>
-              <h3 class="mt-5 font-display text-2xl leading-[1.08] font-semibold uppercase">CBAM Verification – EU/UK Export Readiness</h3>
-              <p class="mt-3 text-sm leading-6 text-white/70">Independent CBAM readiness &amp; pre-verification of embedded emissions data for Indian exporters to the EU and UK.</p>
+              <h3 class="mt-5 font-display text-xl leading-snug font-semibold text-[#E1DCC9]">CBAM Verification – EU/UK Export Readiness</h3>
+              <p class="mt-3 text-[15px] leading-[1.66] text-[#E1DCC9]/80">Independent CBAM readiness &amp; pre-verification of embedded emissions data for Indian exporters to the EU and UK.</p>
             </div>
-            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4">
-              <a href="services/cbam-verification/" class="font-mono text-[11px] font-semibold text-gold-light uppercase transition hover:text-gold">Explore service ↗</a>
-              <a href="#contact" data-preset-scheme="CBAM" class="font-mono text-[10px] text-white/75 uppercase underline decoration-gold/60 underline-offset-4 transition hover:text-white">Get a Quote</a>
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E1DCC9]/20 pt-4">
+              <a href="services/cbam-verification/" class="text-xs font-semibold text-[#E1DCC9] uppercase underline underline-offset-4 transition hover:text-[#E1DCC9]/75">Explore service ↗</a>
+              <a href="#contact" data-preset-scheme="CBAM" class="text-xs font-semibold text-[#E1DCC9]/80 uppercase transition hover:text-[#E1DCC9]">Get a Quote</a>
             </div>
           </article>
 
-          <article class="reveal flex flex-col justify-between bg-paper p-6 transition duration-300 hover:bg-white sm:p-7">
+          <article class="reveal flex flex-col justify-between rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-6 shadow-sm transition duration-300 hover:-translate-y-0.5 sm:p-7 dark:border-[#E1DCC9]/20 dark:bg-[#000000]">
             <div>
-              <span class="font-mono text-[10px] tracking-[.12em] text-gold uppercase">QMS · FSMS</span>
-              <h3 class="mt-5 font-display text-2xl leading-[1.08] font-semibold text-navy-deep uppercase">Quality &amp; Food Safety Systems</h3>
-              <p class="mt-3 text-sm leading-6 text-slate-copy">ISO 9001:2015, ISO 22000, FSSC 22000, ISO 22005 and HACCP assessments for manufacturing and agri-food chains.</p>
+              <span class="text-[11px] font-semibold tracking-[.12em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">QMS · FSMS</span>
+              <h3 class="mt-5 font-display text-xl leading-snug font-semibold text-[#1F150C] dark:text-[#E1DCC9]">Quality &amp; Food Safety Systems</h3>
+              <p class="mt-3 text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">ISO 9001:2015, ISO 22000, FSSC 22000, ISO 22005 and HACCP assessments for manufacturing and agri-food chains.</p>
             </div>
-            <a href="#services-directory" class="mt-6 inline-block border-t border-navy-deep/15 pt-4 font-mono text-[11px] font-semibold text-navy-deep uppercase transition hover:text-gold">View schemes ↓</a>
+            <a href="#services-directory" class="mt-6 inline-block border-t border-[#412D15]/20 pt-4 text-xs font-semibold text-[#1F150C] uppercase transition hover:opacity-75 dark:border-[#E1DCC9]/20 dark:text-[#E1DCC9]">View schemes ↓</a>
           </article>
 
-          <article class="reveal flex flex-col justify-between bg-paper p-6 transition duration-300 hover:bg-white sm:p-7">
+          <article class="reveal flex flex-col justify-between rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-6 shadow-sm transition duration-300 hover:-translate-y-0.5 sm:p-7 dark:border-[#E1DCC9]/20 dark:bg-[#000000]">
             <div>
-              <span class="font-mono text-[10px] tracking-[.12em] text-gold uppercase">EnMS · EMS · GHG</span>
-              <h3 class="mt-5 font-display text-2xl leading-[1.08] font-semibold text-navy-deep uppercase">Energy, Environment &amp; Carbon</h3>
-              <p class="mt-3 text-sm leading-6 text-slate-copy">ISO 50001, ISO 14001 and ISO 14064-1/2/3 validation &amp; verification for industrial facilities and carbon projects.</p>
+              <span class="text-[11px] font-semibold tracking-[.12em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">EnMS · EMS · GHG</span>
+              <h3 class="mt-5 font-display text-xl leading-snug font-semibold text-[#1F150C] dark:text-[#E1DCC9]">Energy, Environment &amp; Carbon</h3>
+              <p class="mt-3 text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">ISO 50001, ISO 14001 and ISO 14064-1/2/3 validation &amp; verification for industrial facilities and carbon projects.</p>
             </div>
-            <a href="#services-directory" class="mt-6 inline-block border-t border-navy-deep/15 pt-4 font-mono text-[11px] font-semibold text-navy-deep uppercase transition hover:text-gold">View schemes ↓</a>
+            <a href="#services-directory" class="mt-6 inline-block border-t border-[#412D15]/20 pt-4 text-xs font-semibold text-[#1F150C] uppercase transition hover:opacity-75 dark:border-[#E1DCC9]/20 dark:text-[#E1DCC9]">View schemes ↓</a>
           </article>
 
-          <article class="reveal flex flex-col justify-between bg-paper p-6 transition duration-300 hover:bg-white sm:p-7">
+          <article class="reveal flex flex-col justify-between rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-6 shadow-sm transition duration-300 hover:-translate-y-0.5 sm:p-7 dark:border-[#E1DCC9]/20 dark:bg-[#000000]">
             <div>
-              <span class="font-mono text-[10px] tracking-[.12em] text-gold uppercase">OH&amp;S · SOC · AGRI</span>
-              <h3 class="mt-5 font-display text-2xl leading-[1.08] font-semibold text-navy-deep uppercase">Safety, Social &amp; Farm Assurance</h3>
-              <p class="mt-3 text-sm leading-6 text-slate-copy">ISO 45001, SA 8000 and GlobalG.A.P./IndiaG.A.P. assurance supporting safe workplaces and export compliance.</p>
+              <span class="text-[11px] font-semibold tracking-[.12em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">OH&amp;S · SOC · AGRI</span>
+              <h3 class="mt-5 font-display text-xl leading-snug font-semibold text-[#1F150C] dark:text-[#E1DCC9]">Safety, Social &amp; Farm Assurance</h3>
+              <p class="mt-3 text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">ISO 45001, SA 8000 and GlobalG.A.P./IndiaG.A.P. assurance supporting safe workplaces and export compliance.</p>
             </div>
-            <a href="#services-directory" class="mt-6 inline-block border-t border-navy-deep/15 pt-4 font-mono text-[11px] font-semibold text-navy-deep uppercase transition hover:text-gold">View schemes ↓</a>
+            <a href="#services-directory" class="mt-6 inline-block border-t border-[#412D15]/20 pt-4 text-xs font-semibold text-[#1F150C] uppercase transition hover:opacity-75 dark:border-[#E1DCC9]/20 dark:text-[#E1DCC9]">View schemes ↓</a>
           </article>
         </div>
 
-        <div class="mt-14 border-t border-navy-deep md:mt-16" id="services-directory">
-          <div class="hidden min-h-12 grid-cols-[90px_minmax(0,1fr)_minmax(180px,1fr)_40px] items-center gap-5 font-mono text-[10px] tracking-[.08em] text-slate-copy uppercase md:grid"><span>Code</span><span>Standard</span><span>Category</span><span>Detail</span></div>
+        <div class="mt-14 overflow-hidden rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] md:mt-16 dark:border-[#E1DCC9]/20 dark:bg-[#000000]" id="services-directory">
+          <div class="hidden min-h-12 grid-cols-[90px_minmax(0,1fr)_minmax(180px,1fr)_40px] items-center gap-5 bg-[#1F150C] px-6 text-[11px] font-semibold tracking-[.1em] text-[#E1DCC9] uppercase md:grid"><span>Code</span><span>Standard</span><span>Category</span><span>Detail</span></div>
 
-          <details class="service-row reveal border-b border-border-soft" open><summary class="grid min-h-28 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="font-mono text-[11px] text-gold">CBAM</span><strong class="font-display text-2xl font-semibold uppercase md:text-3xl">CBAM Readiness &amp; Pre-Verification</strong><small class="col-start-2 text-slate-copy md:col-auto">Climate, Carbon &amp; Sustainability Assurance</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-border-soft md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-navy-deep after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-navy-deep after:transition" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-8 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl leading-8 text-slate-copy">Independent readiness assessment, CN code review, monitoring-plan checks and pre-verification of embedded emissions data for Indian exporters of steel, aluminium, cement, fertilisers, hydrogen and electricity to the EU and UK.</p><div class="md:col-start-3 flex flex-col items-start gap-2 self-end"><a class="border-b border-gold font-mono text-[11px] font-semibold uppercase" href="services/cbam-verification/">Open CBAM page ↗</a><a class="font-mono text-[11px] text-slate-copy uppercase hover:text-navy-deep" href="#contact" data-preset-scheme="CBAM">Get a CBAM Quote ↗</a></div></div></details>
-          <details class="service-row reveal border-b border-border-soft"><summary class="grid min-h-28 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="font-mono text-[11px] text-gold">QMS</span><strong class="font-display text-2xl font-semibold uppercase md:text-3xl">ISO 9001:2015</strong><small class="col-start-2 text-slate-copy md:col-auto">Quality management</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-border-soft md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-navy-deep after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-navy-deep after:transition" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-8 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl leading-8 text-slate-copy">Certification for organisations seeking to demonstrate consistent quality, customer focus and continual improvement across manufacturing, services, trading and the public sector.</p><a class="md:col-start-3 self-end border-b border-gold font-mono text-[11px] font-semibold uppercase" href="#contact">Discuss your scope ↗</a></div></details>
-          <details class="service-row reveal border-b border-border-soft"><summary class="grid min-h-28 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="font-mono text-[11px] text-gold">FSMS</span><strong class="font-display text-2xl font-semibold uppercase md:text-3xl">ISO 22000 / FSSC 22000</strong><small class="col-start-2 text-slate-copy md:col-auto">Food safety management</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-border-soft md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-navy-deep after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-navy-deep after:transition" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-8 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl leading-8 text-slate-copy">Certification for food and feed supply-chain organisations covering hazards, prerequisite programmes and traceability.</p><a class="md:col-start-3 self-end border-b border-gold font-mono text-[11px] font-semibold uppercase" href="#contact">Discuss your scope ↗</a></div></details>
-          <details class="service-row reveal border-b border-border-soft"><summary class="grid min-h-28 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="font-mono text-[11px] text-gold">EnMS</span><strong class="font-display text-2xl font-semibold uppercase md:text-3xl">ISO 50001</strong><small class="col-start-2 text-slate-copy md:col-auto">Energy management</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-border-soft md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-navy-deep after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-navy-deep after:transition" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-8 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl leading-8 text-slate-copy">Certification for organisations improving energy performance, reducing costs and demonstrating energy-efficiency commitments.</p><a class="md:col-start-3 self-end border-b border-gold font-mono text-[11px] font-semibold uppercase" href="#contact">Discuss your scope ↗</a></div></details>
-          <details class="service-row reveal border-b border-border-soft"><summary class="grid min-h-28 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="font-mono text-[11px] text-gold">EMS</span><strong class="font-display text-2xl font-semibold uppercase md:text-3xl">ISO 14001</strong><small class="col-start-2 text-slate-copy md:col-auto">Environmental management</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-border-soft md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-navy-deep after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-navy-deep after:transition" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-8 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl leading-8 text-slate-copy">Certification covering systematic environmental responsibility, resource use, waste, emissions and regulatory compliance.</p><a class="md:col-start-3 self-end border-b border-gold font-mono text-[11px] font-semibold uppercase" href="#contact">Discuss your scope ↗</a></div></details>
-          <details class="service-row reveal border-b border-border-soft"><summary class="grid min-h-28 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="font-mono text-[11px] text-gold">OH&amp;S</span><strong class="font-display text-2xl font-semibold uppercase md:text-3xl">ISO 45001</strong><small class="col-start-2 text-slate-copy md:col-auto">Occupational health &amp; safety</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-border-soft md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-navy-deep after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-navy-deep after:transition" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-8 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl leading-8 text-slate-copy">Certification for organisations committed to safe workplaces, reduced risk and health-and-safety legal compliance.</p><a class="md:col-start-3 self-end border-b border-gold font-mono text-[11px] font-semibold uppercase" href="#contact">Discuss your scope ↗</a></div></details>
-          <details class="service-row reveal border-b border-border-soft"><summary class="grid min-h-28 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="font-mono text-[11px] text-gold">GHG</span><strong class="font-display text-2xl font-semibold uppercase md:text-3xl">ISO 14064-1/2/3</strong><small class="col-start-2 text-slate-copy md:col-auto">GHG validation &amp; verification</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-border-soft md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-navy-deep after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-navy-deep after:transition" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-8 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl leading-8 text-slate-copy">Independent validation and verification of greenhouse-gas inventories and carbon projects.</p><a class="md:col-start-3 self-end border-b border-gold font-mono text-[11px] font-semibold uppercase" href="#contact">Discuss your scope ↗</a></div></details>
-          <details class="service-row reveal border-b border-border-soft"><summary class="grid min-h-28 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="font-mono text-[11px] text-gold">FOOD</span><strong class="font-display text-2xl font-semibold uppercase md:text-3xl">ISO 22005 &amp; HACCP</strong><small class="col-start-2 text-slate-copy md:col-auto">Traceability &amp; hazard analysis</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-border-soft md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-navy-deep after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-navy-deep after:transition" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-8 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl leading-8 text-slate-copy">Traceability certification for the feed and food chain and HACCP certification for critical food-safety controls.</p><a class="md:col-start-3 self-end border-b border-gold font-mono text-[11px] font-semibold uppercase" href="#contact">Discuss your scope ↗</a></div></details>
-          <details class="service-row reveal border-b border-border-soft"><summary class="grid min-h-28 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="font-mono text-[11px] text-gold">SOC</span><strong class="font-display text-2xl font-semibold uppercase md:text-3xl">SA 8000 &amp; GlobalG.A.P.</strong><small class="col-start-2 text-slate-copy md:col-auto">Social &amp; farm-level assurance</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-border-soft md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-navy-deep after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-navy-deep after:transition" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-8 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl leading-8 text-slate-copy">Social-accountability assurance plus GlobalG.A.P./IndiaG.A.P. certification for organised retail and export markets.</p><a class="md:col-start-3 self-end border-b border-gold font-mono text-[11px] font-semibold uppercase" href="#contact">Discuss your scope ↗</a></div></details>
+          <details class="service-row reveal border-b border-[#412D15]/20 px-5 dark:border-[#E1DCC9]/15 sm:px-6" open><summary class="grid min-h-24 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="text-xs font-bold tracking-[.1em] text-[#1F150C] dark:text-[#E1DCC9]">CBAM</span><strong class="font-display text-xl font-semibold text-[#412D15] md:text-2xl dark:text-[#E1DCC9]">CBAM Readiness &amp; Pre-Verification</strong><small class="col-start-2 text-sm text-[#412D15]/75 md:col-auto dark:text-[#E1DCC9]/75">Climate, Carbon &amp; Sustainability Assurance</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-[#412D15]/30 md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-[#412D15] after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-[#412D15] after:transition dark:border-[#E1DCC9]/30 dark:before:bg-[#E1DCC9] dark:after:bg-[#E1DCC9]" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-7 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">Independent readiness assessment, CN code review, monitoring-plan checks and pre-verification of embedded emissions data for Indian exporters of steel, aluminium, cement, fertilisers, hydrogen and electricity to the EU and UK.</p><div class="md:col-start-3 flex flex-col items-start gap-2 self-end"><a class="border-b border-[#412D15] text-xs font-semibold uppercase dark:border-[#E1DCC9]" href="services/cbam-verification/">Open CBAM page ↗</a><a class="text-xs font-medium opacity-80 uppercase hover:opacity-100" href="#contact" data-preset-scheme="CBAM">Get a CBAM Quote ↗</a></div></div></details>
+
+          <details class="service-row reveal border-b border-[#412D15]/20 px-5 dark:border-[#E1DCC9]/15 sm:px-6"><summary class="grid min-h-24 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="text-xs font-bold tracking-[.1em] text-[#1F150C] dark:text-[#E1DCC9]">QMS</span><strong class="font-display text-xl font-semibold text-[#412D15] md:text-2xl dark:text-[#E1DCC9]">ISO 9001:2015</strong><small class="col-start-2 text-sm text-[#412D15]/75 md:col-auto dark:text-[#E1DCC9]/75">Quality management</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-[#412D15]/30 md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-[#412D15] after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-[#412D15] after:transition dark:border-[#E1DCC9]/30 dark:before:bg-[#E1DCC9] dark:after:bg-[#E1DCC9]" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-7 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">Certification for organisations seeking to demonstrate consistent quality, customer focus and continual improvement across manufacturing, services, trading and the public sector.</p><a class="md:col-start-3 self-end border-b border-[#412D15] text-xs font-semibold uppercase dark:border-[#E1DCC9]" href="#contact">Discuss your scope ↗</a></div></details>
+
+          <details class="service-row reveal border-b border-[#412D15]/20 px-5 dark:border-[#E1DCC9]/15 sm:px-6"><summary class="grid min-h-24 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="text-xs font-bold tracking-[.1em] text-[#1F150C] dark:text-[#E1DCC9]">FSMS</span><strong class="font-display text-xl font-semibold text-[#412D15] md:text-2xl dark:text-[#E1DCC9]">ISO 22000 / FSSC 22000</strong><small class="col-start-2 text-sm text-[#412D15]/75 md:col-auto dark:text-[#E1DCC9]/75">Food safety management</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-[#412D15]/30 md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-[#412D15] after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-[#412D15] after:transition dark:border-[#E1DCC9]/30 dark:before:bg-[#E1DCC9] dark:after:bg-[#E1DCC9]" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-7 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">Certification for food and feed supply-chain organisations covering hazards, prerequisite programmes and traceability.</p><a class="md:col-start-3 self-end border-b border-[#412D15] text-xs font-semibold uppercase dark:border-[#E1DCC9]" href="#contact">Discuss your scope ↗</a></div></details>
+
+          <details class="service-row reveal border-b border-[#412D15]/20 px-5 dark:border-[#E1DCC9]/15 sm:px-6"><summary class="grid min-h-24 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="text-xs font-bold tracking-[.1em] text-[#1F150C] dark:text-[#E1DCC9]">EnMS</span><strong class="font-display text-xl font-semibold text-[#412D15] md:text-2xl dark:text-[#E1DCC9]">ISO 50001</strong><small class="col-start-2 text-sm text-[#412D15]/75 md:col-auto dark:text-[#E1DCC9]/75">Energy management</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-[#412D15]/30 md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-[#412D15] after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-[#412D15] after:transition dark:border-[#E1DCC9]/30 dark:before:bg-[#E1DCC9] dark:after:bg-[#E1DCC9]" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-7 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">Certification for organisations improving energy performance, reducing costs and demonstrating energy-efficiency commitments.</p><a class="md:col-start-3 self-end border-b border-[#412D15] text-xs font-semibold uppercase dark:border-[#E1DCC9]" href="#contact">Discuss your scope ↗</a></div></details>
+
+          <details class="service-row reveal border-b border-[#412D15]/20 px-5 dark:border-[#E1DCC9]/15 sm:px-6"><summary class="grid min-h-24 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="text-xs font-bold tracking-[.1em] text-[#1F150C] dark:text-[#E1DCC9]">EMS</span><strong class="font-display text-xl font-semibold text-[#412D15] md:text-2xl dark:text-[#E1DCC9]">ISO 14001</strong><small class="col-start-2 text-sm text-[#412D15]/75 md:col-auto dark:text-[#E1DCC9]/75">Environmental management</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-[#412D15]/30 md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-[#412D15] after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-[#412D15] after:transition dark:border-[#E1DCC9]/30 dark:before:bg-[#E1DCC9] dark:after:bg-[#E1DCC9]" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-7 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">Certification covering systematic environmental responsibility, resource use, waste, emissions and regulatory compliance.</p><a class="md:col-start-3 self-end border-b border-[#412D15] text-xs font-semibold uppercase dark:border-[#E1DCC9]" href="#contact">Discuss your scope ↗</a></div></details>
+
+          <details class="service-row reveal border-b border-[#412D15]/20 px-5 dark:border-[#E1DCC9]/15 sm:px-6"><summary class="grid min-h-24 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="text-xs font-bold tracking-[.1em] text-[#1F150C] dark:text-[#E1DCC9]">OH&amp;S</span><strong class="font-display text-xl font-semibold text-[#412D15] md:text-2xl dark:text-[#E1DCC9]">ISO 45001</strong><small class="col-start-2 text-sm text-[#412D15]/75 md:col-auto dark:text-[#E1DCC9]/75">Occupational health &amp; safety</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-[#412D15]/30 md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-[#412D15] after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-[#412D15] after:transition dark:border-[#E1DCC9]/30 dark:before:bg-[#E1DCC9] dark:after:bg-[#E1DCC9]" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-7 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">Certification for organisations committed to safe workplaces, reduced risk and health-and-safety legal compliance.</p><a class="md:col-start-3 self-end border-b border-[#412D15] text-xs font-semibold uppercase dark:border-[#E1DCC9]" href="#contact">Discuss your scope ↗</a></div></details>
+
+          <details class="service-row reveal border-b border-[#412D15]/20 px-5 dark:border-[#E1DCC9]/15 sm:px-6"><summary class="grid min-h-24 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="text-xs font-bold tracking-[.1em] text-[#1F150C] dark:text-[#E1DCC9]">GHG</span><strong class="font-display text-xl font-semibold text-[#412D15] md:text-2xl dark:text-[#E1DCC9]">ISO 14064-1/2/3</strong><small class="col-start-2 text-sm text-[#412D15]/75 md:col-auto dark:text-[#E1DCC9]/75">GHG validation &amp; verification</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-[#412D15]/30 md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-[#412D15] after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-[#412D15] after:transition dark:border-[#E1DCC9]/30 dark:before:bg-[#E1DCC9] dark:after:bg-[#E1DCC9]" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-7 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">Independent validation and verification of greenhouse-gas inventories and carbon projects.</p><a class="md:col-start-3 self-end border-b border-[#412D15] text-xs font-semibold uppercase dark:border-[#E1DCC9]" href="#contact">Discuss your scope ↗</a></div></details>
+
+          <details class="service-row reveal border-b border-[#412D15]/20 px-5 dark:border-[#E1DCC9]/15 sm:px-6"><summary class="grid min-h-24 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="text-xs font-bold tracking-[.1em] text-[#1F150C] dark:text-[#E1DCC9]">FOOD</span><strong class="font-display text-xl font-semibold text-[#412D15] md:text-2xl dark:text-[#E1DCC9]">ISO 22005 &amp; HACCP</strong><small class="col-start-2 text-sm text-[#412D15]/75 md:col-auto dark:text-[#E1DCC9]/75">Traceability &amp; hazard analysis</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-[#412D15]/30 md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-[#412D15] after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-[#412D15] after:transition dark:border-[#E1DCC9]/30 dark:before:bg-[#E1DCC9] dark:after:bg-[#E1DCC9]" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-7 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">Traceability certification for the feed and food chain and HACCP certification for critical food-safety controls.</p><a class="md:col-start-3 self-end border-b border-[#412D15] text-xs font-semibold uppercase dark:border-[#E1DCC9]" href="#contact">Discuss your scope ↗</a></div></details>
+
+          <details class="service-row reveal px-5 sm:px-6"><summary class="grid min-h-24 cursor-pointer list-none grid-cols-[58px_1fr_36px] items-center gap-4 md:grid-cols-[90px_1fr_1fr_40px]"><span class="text-xs font-bold tracking-[.1em] text-[#1F150C] dark:text-[#E1DCC9]">SOC</span><strong class="font-display text-xl font-semibold text-[#412D15] md:text-2xl dark:text-[#E1DCC9]">SA 8000 &amp; GlobalG.A.P.</strong><small class="col-start-2 text-sm text-[#412D15]/75 md:col-auto dark:text-[#E1DCC9]/75">Social &amp; farm-level assurance</small><i class="service-plus relative col-start-3 row-span-2 row-start-1 size-9 rounded-full border border-[#412D15]/30 md:col-start-4 md:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-[#412D15] after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-[#412D15] after:transition dark:border-[#E1DCC9]/30 dark:before:bg-[#E1DCC9] dark:after:bg-[#E1DCC9]" aria-hidden="true"></i></summary><div class="service-panel grid gap-5 pb-7 md:grid-cols-[90px_1fr_auto_40px]"><p class="md:col-start-2 max-w-3xl text-[15px] leading-[1.66] text-[#412D15]/85 dark:text-[#E1DCC9]/85">Social-accountability assurance plus GlobalG.A.P./IndiaG.A.P. certification for organised retail and export markets.</p><a class="md:col-start-3 self-end border-b border-[#412D15] text-xs font-semibold uppercase dark:border-[#E1DCC9]" href="#contact">Discuss your scope ↗</a></div></details>
         </div>
       </div>
     </section>
 
-    <section class="section-pad border-y border-border-soft bg-[#EEF2F4]" id="process" aria-labelledby="process-title">
+    <section class="section-pad border-b border-[#412D15]/20 bg-[#E1DCC9] dark:border-[#E1DCC9]/15 dark:bg-[#000000]" id="process" aria-labelledby="process-title">
       <div class="section-shell">
-        <header class="reveal text-center"><p class="eyebrow text-gold">Certification process</p><h2 class="section-heading" id="process-title">Eight accountable decisions.</h2><p class="section-intro">A connected path from application to recertification, with independent review built into every critical hand-off.</p></header>
+        <header class="reveal text-center">
+          <p class="eyebrow text-[#412D15]/75 dark:text-[#E1DCC9]/75">Certification process</p>
+          <h2 class="section-heading text-[#412D15] dark:text-[#E1DCC9]" id="process-title">Eight accountable decisions.</h2>
+          <p class="section-intro">A connected path from application to recertification, with independent review built into every critical hand-off.</p>
+        </header>
 
         <div class="relative mt-14 md:mt-16">
-          <span class="timeline-progress absolute top-0 right-0 left-0 z-10 hidden h-1 bg-gold md:block" aria-hidden="true"></span>
-          <ol class="grid border-t border-l border-navy-deep/15 bg-white/45 shadow-[0_20px_60px_rgba(13,33,56,.06)] md:grid-cols-2 lg:grid-cols-4">
-            <li class="reveal grid min-h-48 grid-cols-[44px_1fr] gap-4 border-r border-b border-navy-deep/15 p-5 transition-colors hover:bg-white md:block"><span class="grid size-10 place-items-center rounded-full border border-gold bg-white font-mono text-[10px] text-navy-deep shadow-sm">01</span><div><h3 class="mt-0 font-display text-2xl font-semibold uppercase md:mt-9">Application</h3><p class="mt-3 text-sm leading-6 text-slate-copy">Scope confirmation and impartiality screening.</p></div></li>
-            <li class="reveal grid min-h-48 grid-cols-[44px_1fr] gap-4 border-r border-b border-navy-deep/15 p-5 transition-colors hover:bg-white md:block"><span class="grid size-10 place-items-center rounded-full border border-gold bg-white font-mono text-[10px] text-navy-deep shadow-sm">02</span><div><h3 class="mt-0 font-display text-2xl font-semibold uppercase md:mt-9">Stage 1 audit</h3><p class="mt-3 text-sm leading-6 text-slate-copy">Document and readiness review.</p></div></li>
-            <li class="reveal grid min-h-48 grid-cols-[44px_1fr] gap-4 border-r border-b border-navy-deep/15 p-5 transition-colors hover:bg-white md:block"><span class="grid size-10 place-items-center rounded-full border border-gold bg-white font-mono text-[10px] text-navy-deep shadow-sm">03</span><div><h3 class="mt-0 font-display text-2xl font-semibold uppercase md:mt-9">Stage 2 audit</h3><p class="mt-3 text-sm leading-6 text-slate-copy">Implementation and effectiveness assessment.</p></div></li>
-            <li class="reveal grid min-h-48 grid-cols-[44px_1fr] gap-4 border-r border-b border-navy-deep/15 p-5 transition-colors hover:bg-white md:block"><span class="grid size-10 place-items-center rounded-full border border-gold bg-white font-mono text-[10px] text-navy-deep shadow-sm">04</span><div><h3 class="mt-0 font-display text-2xl font-semibold uppercase md:mt-9">Technical review</h3><p class="mt-3 text-sm leading-6 text-slate-copy">Independent review of audit findings.</p></div></li>
-            <li class="reveal grid min-h-48 grid-cols-[44px_1fr] gap-4 border-r border-b border-navy-deep/15 p-5 transition-colors hover:bg-white md:block"><span class="grid size-10 place-items-center rounded-full border border-gold bg-white font-mono text-[10px] text-navy-deep shadow-sm">05</span><div><h3 class="mt-0 font-display text-2xl font-semibold uppercase md:mt-9">Decision</h3><p class="mt-3 text-sm leading-6 text-slate-copy">Impartial certification approval.</p></div></li>
-            <li class="reveal grid min-h-48 grid-cols-[44px_1fr] gap-4 border-r border-b border-navy-deep/15 p-5 transition-colors hover:bg-white md:block"><span class="grid size-10 place-items-center rounded-full border border-gold bg-white font-mono text-[10px] text-navy-deep shadow-sm">06</span><div><h3 class="mt-0 font-display text-2xl font-semibold uppercase md:mt-9">Certificate issued</h3><p class="mt-3 text-sm leading-6 text-slate-copy">Valid for three years with surveillance.</p></div></li>
-            <li class="reveal grid min-h-48 grid-cols-[44px_1fr] gap-4 border-r border-b border-navy-deep/15 p-5 transition-colors hover:bg-white md:block"><span class="grid size-10 place-items-center rounded-full border border-gold bg-white font-mono text-[10px] text-navy-deep shadow-sm">07</span><div><h3 class="mt-0 font-display text-2xl font-semibold uppercase md:mt-9">Surveillance</h3><p class="mt-3 text-sm leading-6 text-slate-copy">Annual audits confirm conformity.</p></div></li>
-            <li class="reveal grid min-h-48 grid-cols-[44px_1fr] gap-4 border-r border-b border-navy-deep/15 p-5 transition-colors hover:bg-white md:block"><span class="grid size-10 place-items-center rounded-full border border-gold bg-white font-mono text-[10px] text-navy-deep shadow-sm">08</span><div><h3 class="mt-0 font-display text-2xl font-semibold uppercase md:mt-9">Recertification</h3><p class="mt-3 text-sm leading-6 text-slate-copy">Full reassessment before expiry.</p></div></li>
+          <span class="timeline-progress absolute top-0 right-0 left-0 z-10 hidden h-1 bg-[#1F150C] md:block dark:bg-[#E1DCC9]" aria-hidden="true"></span>
+          <ol class="grid overflow-hidden rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] shadow-sm md:grid-cols-2 lg:grid-cols-4 dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+            <li class="reveal grid min-h-44 grid-cols-[44px_1fr] gap-4 border-r border-b border-[#412D15]/20 p-5 transition-colors hover:bg-[#1F150C]/[0.06] md:block dark:border-[#E1DCC9]/15 dark:hover:bg-[#000000]"><span class="grid size-10 place-items-center rounded-full border border-[#412D15]/35 bg-[#1F150C] text-xs font-semibold text-[#E1DCC9] dark:border-[#E1DCC9]/30 dark:bg-[#E1DCC9] dark:text-[#000000]">01</span><div><h3 class="mt-0 font-display text-xl font-semibold text-[#1F150C] md:mt-7 dark:text-[#E1DCC9]">Application</h3><p class="mt-2 text-sm leading-6 text-[#412D15]/85 dark:text-[#E1DCC9]/85">Scope confirmation and impartiality screening.</p></div></li>
+            <li class="reveal grid min-h-44 grid-cols-[44px_1fr] gap-4 border-r border-b border-[#412D15]/20 p-5 transition-colors hover:bg-[#1F150C]/[0.06] md:block dark:border-[#E1DCC9]/15 dark:hover:bg-[#000000]"><span class="grid size-10 place-items-center rounded-full border border-[#412D15]/35 bg-[#1F150C] text-xs font-semibold text-[#E1DCC9] dark:border-[#E1DCC9]/30 dark:bg-[#E1DCC9] dark:text-[#000000]">02</span><div><h3 class="mt-0 font-display text-xl font-semibold text-[#1F150C] md:mt-7 dark:text-[#E1DCC9]">Stage 1 audit</h3><p class="mt-2 text-sm leading-6 text-[#412D15]/85 dark:text-[#E1DCC9]/85">Document and readiness review.</p></div></li>
+            <li class="reveal grid min-h-44 grid-cols-[44px_1fr] gap-4 border-r border-b border-[#412D15]/20 p-5 transition-colors hover:bg-[#1F150C]/[0.06] md:block dark:border-[#E1DCC9]/15 dark:hover:bg-[#000000]"><span class="grid size-10 place-items-center rounded-full border border-[#412D15]/35 bg-[#1F150C] text-xs font-semibold text-[#E1DCC9] dark:border-[#E1DCC9]/30 dark:bg-[#E1DCC9] dark:text-[#000000]">03</span><div><h3 class="mt-0 font-display text-xl font-semibold text-[#1F150C] md:mt-7 dark:text-[#E1DCC9]">Stage 2 audit</h3><p class="mt-2 text-sm leading-6 text-[#412D15]/85 dark:text-[#E1DCC9]/85">Implementation and effectiveness assessment.</p></div></li>
+            <li class="reveal grid min-h-44 grid-cols-[44px_1fr] gap-4 border-b border-[#412D15]/20 p-5 transition-colors hover:bg-[#1F150C]/[0.06] md:block dark:border-[#E1DCC9]/15 dark:hover:bg-[#000000]"><span class="grid size-10 place-items-center rounded-full border border-[#412D15]/35 bg-[#1F150C] text-xs font-semibold text-[#E1DCC9] dark:border-[#E1DCC9]/30 dark:bg-[#E1DCC9] dark:text-[#000000]">04</span><div><h3 class="mt-0 font-display text-xl font-semibold text-[#1F150C] md:mt-7 dark:text-[#E1DCC9]">Technical review</h3><p class="mt-2 text-sm leading-6 text-[#412D15]/85 dark:text-[#E1DCC9]/85">Independent review of audit findings.</p></div></li>
+            <li class="reveal grid min-h-44 grid-cols-[44px_1fr] gap-4 border-r border-[#412D15]/20 p-5 transition-colors hover:bg-[#1F150C]/[0.06] md:block dark:border-[#E1DCC9]/15 dark:hover:bg-[#000000]"><span class="grid size-10 place-items-center rounded-full border border-[#412D15]/35 bg-[#1F150C] text-xs font-semibold text-[#E1DCC9] dark:border-[#E1DCC9]/30 dark:bg-[#E1DCC9] dark:text-[#000000]">05</span><div><h3 class="mt-0 font-display text-xl font-semibold text-[#1F150C] md:mt-7 dark:text-[#E1DCC9]">Decision</h3><p class="mt-2 text-sm leading-6 text-[#412D15]/85 dark:text-[#E1DCC9]/85">Impartial certification approval.</p></div></li>
+            <li class="reveal grid min-h-44 grid-cols-[44px_1fr] gap-4 border-r border-[#412D15]/20 p-5 transition-colors hover:bg-[#1F150C]/[0.06] md:block dark:border-[#E1DCC9]/15 dark:hover:bg-[#000000]"><span class="grid size-10 place-items-center rounded-full border border-[#412D15]/35 bg-[#1F150C] text-xs font-semibold text-[#E1DCC9] dark:border-[#E1DCC9]/30 dark:bg-[#E1DCC9] dark:text-[#000000]">06</span><div><h3 class="mt-0 font-display text-xl font-semibold text-[#1F150C] md:mt-7 dark:text-[#E1DCC9]">Certificate issued</h3><p class="mt-2 text-sm leading-6 text-[#412D15]/85 dark:text-[#E1DCC9]/85">Valid for three years with surveillance.</p></div></li>
+            <li class="reveal grid min-h-44 grid-cols-[44px_1fr] gap-4 border-r border-[#412D15]/20 p-5 transition-colors hover:bg-[#1F150C]/[0.06] md:block dark:border-[#E1DCC9]/15 dark:hover:bg-[#000000]"><span class="grid size-10 place-items-center rounded-full border border-[#412D15]/35 bg-[#1F150C] text-xs font-semibold text-[#E1DCC9] dark:border-[#E1DCC9]/30 dark:bg-[#E1DCC9] dark:text-[#000000]">07</span><div><h3 class="mt-0 font-display text-xl font-semibold text-[#1F150C] md:mt-7 dark:text-[#E1DCC9]">Surveillance</h3><p class="mt-2 text-sm leading-6 text-[#412D15]/85 dark:text-[#E1DCC9]/85">Annual audits confirm conformity.</p></div></li>
+            <li class="reveal grid min-h-44 grid-cols-[44px_1fr] gap-4 p-5 transition-colors hover:bg-[#1F150C]/[0.06] md:block dark:hover:bg-[#000000]"><span class="grid size-10 place-items-center rounded-full border border-[#412D15]/35 bg-[#1F150C] text-xs font-semibold text-[#E1DCC9] dark:border-[#E1DCC9]/30 dark:bg-[#E1DCC9] dark:text-[#000000]">08</span><div><h3 class="mt-0 font-display text-xl font-semibold text-[#1F150C] md:mt-7 dark:text-[#E1DCC9]">Recertification</h3><p class="mt-2 text-sm leading-6 text-[#412D15]/85 dark:text-[#E1DCC9]/85">Full reassessment before expiry.</p></div></li>
           </ol>
         </div>
 
-        <div class="reveal mt-10 grid gap-5 rounded-xl bg-navy-deep px-6 py-6 text-white shadow-premium sm:grid-cols-[1fr_auto] sm:items-center lg:px-8">
-          <div><p class="font-mono text-[10px] tracking-[.1em] text-gold uppercase">Certificate validity</p><p class="mt-2 text-sm text-white/55">Subject to continued conformity and annual surveillance.</p></div>
-          <p class="font-display text-3xl font-semibold uppercase sm:text-4xl">3 years <span class="text-gold">·</span> annual surveillance</p>
+        <div class="reveal mt-10 grid gap-5 rounded-2xl bg-[#1F150C] px-6 py-6 text-[#E1DCC9] shadow-premium sm:grid-cols-[1fr_auto] sm:items-center lg:px-8">
+          <div><p class="text-[11px] font-semibold tracking-[.12em] text-[#E1DCC9]/75 uppercase">Certificate validity</p><p class="mt-1.5 text-sm text-[#E1DCC9]/80">Subject to continued conformity and annual surveillance.</p></div>
+          <p class="font-display text-2xl font-semibold sm:text-3xl">3 years · annual surveillance</p>
         </div>
       </div>
     </section>
 
-    <section class="section-pad" id="who-we-serve" aria-labelledby="audience-title">
+    <section class="section-pad border-b border-[#412D15]/20 bg-[#1F150C]/[0.06] dark:border-[#E1DCC9]/15 dark:bg-[#1F150C]" id="who-we-serve" aria-labelledby="audience-title">
       <div class="section-shell">
-        <header class="reveal text-center"><p class="eyebrow text-gold">Who we serve</p><h2 class="section-heading" id="audience-title">Built around real operating environments.</h2><p class="section-intro">Sector context changes. The integrity of the standard does not.</p></header>
-        <div class="mt-14 grid min-w-0 gap-px bg-border-soft md:mt-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)_minmax(0,.9fr)] lg:grid-rows-[280px_280px]">
-          <article class="group reveal relative min-h-80 min-w-0 overflow-hidden bg-navy-deep lg:row-span-2"><img src="assets/food-safety-audit.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="Food-processing team participating in an independent audit" class="h-full w-full object-cover grayscale-[25%] transition duration-700 group-hover:scale-[1.035] group-hover:grayscale-0"><div class="absolute inset-x-0 bottom-0 bg-navy-deep/90 p-6 text-white sm:p-7"><span class="gold-label">Food / Agri</span><h3 class="mt-3 max-w-xl break-words font-display text-[clamp(1.65rem,2.3vw,2rem)] leading-[1.08] font-semibold uppercase">Food processors and agri-input companies</h3></div></article>
-          <article class="reveal flex min-h-60 min-w-0 flex-col justify-between bg-white p-7 transition hover:bg-navy hover:text-white"><span class="gold-label">FPO</span><div><h3 class="break-words font-display text-[clamp(1.65rem,2.3vw,2rem)] leading-[1.08] font-semibold uppercase">Farmer Producer Organisations</h3><p class="mt-3 text-sm leading-6 text-slate-copy">Agri-value-chain enterprises and producer collectives.</p></div></article>
-          <article class="reveal flex min-h-60 min-w-0 flex-col justify-between bg-white p-7 transition hover:bg-navy hover:text-white"><span class="gold-label">GHG</span><div><h3 class="break-words font-display text-[clamp(1.65rem,2.3vw,2rem)] leading-[1.08] font-semibold uppercase">Carbon-project developers</h3><p class="mt-3 text-sm leading-6 text-slate-copy">Independent validation and greenhouse-gas verification.</p></div></article>
-          <article class="group reveal relative min-h-72 min-w-0 overflow-hidden bg-navy-deep lg:col-span-2 lg:h-full lg:min-h-0"><img src="assets/energy-audit.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="Energy assessment at an Indian industrial facility" class="h-full w-full object-cover grayscale-[25%] transition duration-700 group-hover:scale-[1.035] group-hover:grayscale-0"><div class="absolute inset-x-0 bottom-0 bg-navy-deep/90 p-6 text-white sm:p-7"><span class="gold-label">Industry / Energy / MSME</span><h3 class="mt-3 max-w-3xl break-words font-display text-[clamp(1.65rem,2.3vw,2rem)] leading-[1.08] font-semibold uppercase">Infrastructure, industrial units and export-oriented manufacturers</h3></div></article>
+        <header class="reveal text-center">
+          <p class="eyebrow text-[#412D15]/75 dark:text-[#E1DCC9]/75">Who we serve</p>
+          <h2 class="section-heading text-[#412D15] dark:text-[#E1DCC9]" id="audience-title">Built around real operating environments.</h2>
+          <p class="section-intro">Sector context changes. The integrity of the standard does not.</p>
+        </header>
+        <div class="mt-14 grid min-w-0 gap-4 md:mt-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)_minmax(0,.9fr)] lg:grid-rows-[270px_270px]">
+          <article class="group reveal relative min-h-72 min-w-0 overflow-hidden rounded-2xl border border-[#412D15]/25 bg-[#1F150C] lg:row-span-2 dark:border-[#E1DCC9]/20">
+            <img src="assets/food-safety-audit.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="Food-processing team participating in an independent audit" class="h-full w-full object-cover grayscale-[25%] transition duration-700 group-hover:scale-[1.035] group-hover:grayscale-0">
+            <div class="absolute inset-x-0 bottom-0 bg-[#1F150C]/92 p-6 text-[#E1DCC9] sm:p-7">
+              <span class="text-[11px] font-semibold tracking-[.12em] text-[#E1DCC9]/75 uppercase">Food / Agri</span>
+              <h3 class="mt-2 font-display text-2xl leading-snug font-semibold">Food processors and agri-input companies</h3>
+            </div>
+          </article>
+          <article class="reveal flex min-h-56 min-w-0 flex-col justify-between rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-7 transition hover:bg-[#1F150C] hover:text-[#E1DCC9] dark:border-[#E1DCC9]/20 dark:bg-[#000000] dark:hover:bg-[#E1DCC9] dark:hover:text-[#000000]">
+            <span class="text-[11px] font-semibold tracking-[.12em] uppercase opacity-75">FPO</span>
+            <div>
+              <h3 class="font-display text-2xl leading-snug font-semibold">Farmer Producer Organisations</h3>
+              <p class="mt-2 text-sm leading-6 opacity-80">Agri-value-chain enterprises and producer collectives.</p>
+            </div>
+          </article>
+          <article class="reveal flex min-h-56 min-w-0 flex-col justify-between rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-7 transition hover:bg-[#1F150C] hover:text-[#E1DCC9] dark:border-[#E1DCC9]/20 dark:bg-[#000000] dark:hover:bg-[#E1DCC9] dark:hover:text-[#000000]">
+            <span class="text-[11px] font-semibold tracking-[.12em] uppercase opacity-75">GHG &amp; CBAM</span>
+            <div>
+              <h3 class="font-display text-2xl leading-snug font-semibold">Exporters &amp; carbon-project developers</h3>
+              <p class="mt-2 text-sm leading-6 opacity-80">Independent validation, CBAM pre-verification and greenhouse-gas verification.</p>
+            </div>
+          </article>
+          <article class="group reveal relative min-h-64 min-w-0 overflow-hidden rounded-2xl border border-[#412D15]/25 bg-[#1F150C] lg:col-span-2 lg:h-full lg:min-h-0 dark:border-[#E1DCC9]/20">
+            <img src="assets/energy-audit.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="Energy assessment at an Indian industrial facility" class="h-full w-full object-cover grayscale-[25%] transition duration-700 group-hover:scale-[1.035] group-hover:grayscale-0">
+            <div class="absolute inset-x-0 bottom-0 bg-[#1F150C]/92 p-6 text-[#E1DCC9] sm:p-7">
+              <span class="text-[11px] font-semibold tracking-[.12em] text-[#E1DCC9]/75 uppercase">Industry / Energy / MSME</span>
+              <h3 class="mt-2 max-w-3xl font-display text-2xl leading-snug font-semibold">Infrastructure, industrial units and export-oriented manufacturers</h3>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section-pad relative overflow-hidden border-y border-border-soft bg-[#E9EEF2]" id="empanelment" aria-labelledby="empanelment-title">
-      <div class="pointer-events-none absolute inset-y-0 right-[8%] hidden w-px bg-navy-deep/10 lg:block" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute -top-36 -left-36 size-[30rem] rounded-full border-[64px] border-white/55" aria-hidden="true"></div>
-      <div class="section-shell relative">
+    <section class="section-pad border-b border-[#412D15]/20 bg-[#E1DCC9] dark:border-[#E1DCC9]/15 dark:bg-[#000000]" id="empanelment" aria-labelledby="empanelment-title">
+      <div class="section-shell">
         <header class="reveal text-center">
-          <p class="eyebrow text-[12px] text-gold sm:text-[13px]">Professional empanelment / Open call</p>
-          <h2 class="mx-auto mt-4 max-w-4xl font-display text-[32px] leading-[1.04] font-semibold tracking-[-.03em] uppercase sm:text-[38px] md:text-[46px] lg:text-[54px]" id="empanelment-title">Build credible decisions with us.</h2>
-          <p class="mx-auto mt-4 max-w-2xl text-center text-[15px] leading-7 text-slate-copy sm:text-base">Credence invites qualified professionals to join its panel of Lead Auditors and Technical Experts as we build operational readiness for accreditation.</p>
+          <p class="eyebrow text-[#412D15]/75 dark:text-[#E1DCC9]/75">Professional empanelment / Open call</p>
+          <h2 class="section-heading text-[#412D15] dark:text-[#E1DCC9]" id="empanelment-title">Build credible decisions with us.</h2>
+          <p class="section-intro">Credence invites qualified professionals to join its panel of Lead Auditors and Technical Experts as we build operational readiness for accreditation.</p>
         </header>
 
-        <div class="reveal mt-10 grid overflow-hidden border border-navy-deep/20 bg-white shadow-premium sm:mt-12 lg:mt-14 lg:grid-cols-[.82fr_1.18fr]">
-          <div class="relative flex min-h-0 flex-col justify-between overflow-hidden bg-navy-deep p-6 text-white sm:p-8 lg:min-h-80 lg:p-10">
-            <div class="absolute -right-24 -bottom-24 size-72 rounded-full border-[42px] border-white/[.035]" aria-hidden="true"></div>
+        <div class="reveal mt-10 grid overflow-hidden rounded-2xl border border-[#412D15]/25 bg-[#1F150C]/[0.06] shadow-sm sm:mt-12 lg:mt-14 lg:grid-cols-[.82fr_1.18fr] dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+          <div class="flex flex-col justify-between bg-[#1F150C] p-6 text-[#E1DCC9] sm:p-8 lg:p-10 dark:bg-[#000000]">
             <div>
-              <div class="flex items-center justify-between border-b border-white/15 pb-5">
-                <p class="eyebrow text-[12px] text-gold sm:text-[13px]">Empanelment notice</p>
-                <span class="font-mono text-[11px] tracking-[.12em] text-gold-light">CCS / OPEN</span>
+              <div class="flex items-center justify-between border-b border-[#E1DCC9]/15 pb-4">
+                <p class="eyebrow text-[#E1DCC9]/80">Empanelment notice</p>
+                <span class="text-xs font-semibold tracking-[.12em] text-[#E1DCC9]/70">CCS / OPEN</span>
               </div>
-              <p class="mt-8 font-display text-[28px] leading-[1.04] font-semibold tracking-[-.03em] uppercase sm:text-[34px] lg:text-[38px]">Trusted certification.<br><span class="text-gold">Stronger tomorrow.</span></p>
+              <p class="mt-8 font-display text-3xl leading-tight font-semibold">Trusted certification.<br><span class="text-[#E1DCC9]/75">Stronger tomorrow.</span></p>
             </div>
-            <div class="relative mt-9 border-l-2 border-gold pl-4 sm:mt-10 sm:pl-5">
-              <p class="font-mono text-[11px] tracking-[.12em] text-gold uppercase">Engagement model</p>
-              <p class="mt-3 max-w-md text-sm leading-6 text-white/70">Assignment-based roles with no full-time commitment required. Engagements are compensated per audit man-day or assignment day.</p>
+            <div class="mt-9 border-l-2 border-[#E1DCC9]/60 pl-4 sm:pl-5">
+              <p class="text-[11px] font-semibold tracking-[.12em] text-[#E1DCC9]/75 uppercase">Engagement model</p>
+              <p class="mt-2 max-w-md text-sm leading-6 text-[#E1DCC9]/85">Assignment-based roles with no full-time commitment required. Engagements are compensated per audit man-day or assignment day.</p>
             </div>
           </div>
 
           <div class="p-6 sm:p-8 lg:p-10">
-            <p class="max-w-3xl text-[16px] leading-7 text-navy-deep">Credence Certification Services Pvt. Ltd. is an independent Certification Body being established to provide accredited third-party certification, verification and assessment services across Quality, Food Safety, Environment, Energy and Social Compliance domains—free of any consulting, advisory or implementation relationship with the organisations it certifies.</p>
-            <p class="mt-4 max-w-3xl text-sm leading-6 text-slate-copy">As part of building our operational readiness for accreditation by the National Accreditation Board for Certification Bodies (NABCB), CCS invites applications from qualified professionals for empanelment as Lead Auditors and Technical Experts.</p>
+            <p class="max-w-3xl text-[15px] leading-[1.66] text-[#1F150C] dark:text-[#E1DCC9]">Credence Certification Services Pvt. Ltd. is an independent Certification Body being established to provide accredited third-party certification, verification and assessment services across Quality, Food Safety, Environment, Energy and Social Compliance domains—free of any consulting, advisory or implementation relationship with the organisations it certifies.</p>
+            <p class="mt-4 max-w-3xl text-sm leading-6 text-[#412D15]/85 dark:text-[#E1DCC9]/80">As part of building our operational readiness for accreditation by the National Accreditation Board for Certification Bodies (NABCB), CCS invites applications from qualified professionals for empanelment as Lead Auditors and Technical Experts.</p>
 
-            <div class="mt-7 border-t border-navy-deep/20 pt-6">
-              <p class="eyebrow text-[12px] text-gold sm:text-[13px]">Why empanel with us</p>
-              <ul class="mt-5 grid gap-px bg-border-soft sm:grid-cols-2">
-                <li class="bg-paper p-4 sm:p-5"><span class="font-mono text-[12px] font-semibold text-gold">01</span><p class="mt-2 text-sm leading-6 text-navy-deep">Assignment-based engagement—work on your own terms, with no full-time commitment required.</p></li>
-                <li class="bg-paper p-4 sm:p-5"><span class="font-mono text-[12px] font-semibold text-gold">02</span><p class="mt-2 text-sm leading-6 text-navy-deep">Exposure to a growing portfolio across food processing, agri-value chains, energy and industrial sectors.</p></li>
-                <li class="bg-paper p-4 sm:p-5"><span class="font-mono text-[12px] font-semibold text-gold">03</span><p class="mt-2 text-sm leading-6 text-navy-deep">A structured, impartial audit environment built to ISO/IEC 17021-1 requirements.</p></li>
-                <li class="bg-paper p-4 sm:p-5"><span class="font-mono text-[12px] font-semibold text-gold">04</span><p class="mt-2 text-sm leading-6 text-navy-deep">Transparent, competence-based selection and fair man-day compensation.</p></li>
+            <div class="mt-7 border-t border-[#412D15]/20 pt-6 dark:border-[#E1DCC9]/20">
+              <p class="eyebrow text-[#412D15]/75 dark:text-[#E1DCC9]/75">Why empanel with us</p>
+              <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+                <li class="rounded-xl border border-[#412D15]/20 bg-[#E1DCC9] p-4 dark:border-[#E1DCC9]/15 dark:bg-[#000000]"><span class="text-xs font-bold text-[#1F150C] dark:text-[#E1DCC9]">01</span><p class="mt-2 text-sm leading-6">Assignment-based engagement—work on your own terms, with no full-time commitment required.</p></li>
+                <li class="rounded-xl border border-[#412D15]/20 bg-[#E1DCC9] p-4 dark:border-[#E1DCC9]/15 dark:bg-[#000000]"><span class="text-xs font-bold text-[#1F150C] dark:text-[#E1DCC9]">02</span><p class="mt-2 text-sm leading-6">Exposure to a growing portfolio across food processing, agri-value chains, energy and industrial sectors.</p></li>
+                <li class="rounded-xl border border-[#412D15]/20 bg-[#E1DCC9] p-4 dark:border-[#E1DCC9]/15 dark:bg-[#000000]"><span class="text-xs font-bold text-[#1F150C] dark:text-[#E1DCC9]">03</span><p class="mt-2 text-sm leading-6">A structured, impartial audit environment built to ISO/IEC 17021-1 requirements.</p></li>
+                <li class="rounded-xl border border-[#412D15]/20 bg-[#E1DCC9] p-4 dark:border-[#E1DCC9]/15 dark:bg-[#000000]"><span class="text-xs font-bold text-[#1F150C] dark:text-[#E1DCC9]">04</span><p class="mt-2 text-sm leading-6">Transparent, competence-based selection and fair man-day compensation.</p></li>
               </ul>
             </div>
           </div>
         </div>
 
         <div class="mt-12 lg:mt-14">
-          <div class="reveal flex flex-col gap-4 border-b border-navy-deep/20 pb-6 sm:flex-row sm:items-end sm:justify-between">
-            <div><p class="eyebrow text-[12px] text-gold sm:text-[13px]">Open empanelment categories</p><h3 class="mt-2 font-display text-[32px] leading-[1.04] font-semibold tracking-[-.025em] uppercase sm:text-[40px]">Three ways to contribute.</h3></div>
-            <p class="max-w-md text-sm leading-6 text-slate-copy">Open a category to review the role, eligibility criteria and engagement model.</p>
+          <div class="reveal flex flex-col gap-4 border-b border-[#412D15]/20 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-[#E1DCC9]/20">
+            <div><p class="eyebrow text-[#412D15]/75 dark:text-[#E1DCC9]/75">Open empanelment categories</p><h3 class="mt-2 font-display text-3xl font-bold text-[#1F150C] dark:text-[#E1DCC9]">Three ways to contribute.</h3></div>
+            <p class="max-w-md text-sm leading-6 text-[#412D15]/80 dark:text-[#E1DCC9]/80">Open a category to review the role, eligibility criteria and engagement model.</p>
           </div>
 
           <div class="mt-6 grid gap-4">
-            <details class="group reveal border border-navy-deep/20 bg-white" open>
-              <summary class="grid cursor-pointer list-none grid-cols-[1fr_36px] items-center gap-x-3 gap-y-2 p-4 marker:content-none sm:grid-cols-[76px_1fr_44px] sm:gap-4 sm:p-6">
-                <span class="col-start-1 row-start-1 font-mono text-[12px] font-semibold tracking-[.08em] text-gold sm:col-auto sm:row-auto">QMS / 01</span>
-                <span class="col-start-1 row-start-2 min-w-0 sm:col-auto sm:row-auto"><strong class="block font-display text-[22px] leading-[1.08] font-semibold tracking-[-.015em] uppercase sm:text-[28px]">Lead Auditor—Quality Management Systems</strong><small class="mt-1 block text-[13px] text-slate-copy sm:text-sm">QMS / ISO 9001:2015</small></span>
-                <span class="relative col-start-2 row-span-2 row-start-1 size-9 rounded-full border border-navy-deep/20 transition group-open:rotate-45 sm:col-auto sm:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-navy-deep after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-navy-deep" aria-hidden="true"></span>
+            <details class="group reveal rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]" open>
+              <summary class="grid cursor-pointer list-none grid-cols-[1fr_36px] items-center gap-x-3 gap-y-2 p-5 marker:content-none sm:grid-cols-[84px_1fr_44px] sm:gap-4 sm:p-6">
+                <span class="col-start-1 row-start-1 text-xs font-bold tracking-[.08em] text-[#1F150C] sm:col-auto sm:row-auto dark:text-[#E1DCC9]">QMS / 01</span>
+                <span class="col-start-1 row-start-2 min-w-0 sm:col-auto sm:row-auto"><strong class="block font-display text-xl font-semibold text-[#1F150C] sm:text-2xl dark:text-[#E1DCC9]">Lead Auditor—Quality Management Systems</strong><small class="mt-1 block text-sm opacity-75">QMS / ISO 9001:2015</small></span>
+                <span class="relative col-start-2 row-span-2 row-start-1 size-9 rounded-full border border-[#412D15]/30 transition group-open:rotate-45 sm:col-auto sm:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-[#412D15] after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-[#412D15] dark:border-[#E1DCC9]/30 dark:before:bg-[#E1DCC9] dark:after:bg-[#E1DCC9]" aria-hidden="true"></span>
               </summary>
-              <div class="grid gap-6 border-t border-navy-deep/15 px-4 py-6 sm:px-6 lg:grid-cols-[.82fr_1.18fr] lg:gap-10">
-                <div><p class="text-sm leading-6 text-slate-copy">Conduct QMS audits across client sectors—audit planning, execution, reporting and certification recommendations—in line with ISO 9001:2015 and NABCB accreditation requirements.</p><div class="mt-5 border-l-2 border-gold pl-4"><p class="font-mono text-[11px] tracking-[.1em] text-gold uppercase">Engagement</p><p class="mt-2 text-sm leading-6">Empanelled on a contract basis and compensated per audit man-day. Full-time opportunities may follow based on assignment volume.</p></div></div>
-                <div><p class="eyebrow text-[12px] text-gold sm:text-[13px]">Eligibility</p><ul class="mt-4 grid gap-3 text-sm leading-6 text-navy-deep"><li class="flex gap-3"><span class="text-gold">✓</span><span>IRCA / Exemplar Global certified QMS Lead Auditor (ISO 9001:2015)</span></li><li class="flex gap-3"><span class="text-gold">✓</span><span>Bachelor's/Master's degree in Engineering, Science or Management</span></li><li class="flex gap-3"><span class="text-gold">✓</span><span>Minimum 5 years' industry experience with at least 3 years in QMS auditing</span></li><li class="flex gap-3"><span class="text-gold">✓</span><span>Meets NABCB's Lead Auditor competence criteria for the QMS scheme</span></li></ul></div>
+              <div class="grid gap-6 border-t border-[#412D15]/20 px-5 py-6 sm:px-6 lg:grid-cols-[.82fr_1.18fr] lg:gap-10 dark:border-[#E1DCC9]/15">
+                <div><p class="text-sm leading-6 opacity-85">Conduct QMS audits across client sectors—audit planning, execution, reporting and certification recommendations—in line with ISO 9001:2015 and NABCB accreditation requirements.</p><div class="mt-5 border-l-2 border-[#412D15] pl-4 dark:border-[#E1DCC9]"><p class="text-[11px] font-semibold tracking-[.1em] uppercase opacity-75">Engagement</p><p class="mt-1.5 text-sm leading-6">Empanelled on a contract basis and compensated per audit man-day. Full-time opportunities may follow based on assignment volume.</p></div></div>
+                <div><p class="eyebrow opacity-75">Eligibility</p><ul class="mt-4 grid gap-3 text-sm leading-6"><li class="flex gap-3"><span class="font-bold">✓</span><span>IRCA / Exemplar Global certified QMS Lead Auditor (ISO 9001:2015)</span></li><li class="flex gap-3"><span class="font-bold">✓</span><span>Bachelor's/Master's degree in Engineering, Science or Management</span></li><li class="flex gap-3"><span class="font-bold">✓</span><span>Minimum 5 years' industry experience with at least 3 years in QMS auditing</span></li><li class="flex gap-3"><span class="font-bold">✓</span><span>Meets NABCB's Lead Auditor competence criteria for the QMS scheme</span></li></ul></div>
               </div>
             </details>
 
-            <details class="group reveal border border-navy-deep/20 bg-white">
-              <summary class="grid cursor-pointer list-none grid-cols-[1fr_36px] items-center gap-x-3 gap-y-2 p-4 marker:content-none sm:grid-cols-[76px_1fr_44px] sm:gap-4 sm:p-6">
-                <span class="col-start-1 row-start-1 font-mono text-[12px] font-semibold tracking-[.08em] text-gold sm:col-auto sm:row-auto">FSMS / 02</span>
-                <span class="col-start-1 row-start-2 min-w-0 sm:col-auto sm:row-auto"><strong class="block font-display text-[22px] leading-[1.08] font-semibold tracking-[-.015em] uppercase sm:text-[28px]">Lead Auditor—Food Safety Management Systems</strong><small class="mt-1 block text-[13px] text-slate-copy sm:text-sm">ISO 22000 / FSSC 22000</small></span>
-                <span class="relative col-start-2 row-span-2 row-start-1 size-9 rounded-full border border-navy-deep/20 transition group-open:rotate-45 sm:col-auto sm:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-navy-deep after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-navy-deep" aria-hidden="true"></span>
+            <details class="group reveal rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+              <summary class="grid cursor-pointer list-none grid-cols-[1fr_36px] items-center gap-x-3 gap-y-2 p-5 marker:content-none sm:grid-cols-[84px_1fr_44px] sm:gap-4 sm:p-6">
+                <span class="col-start-1 row-start-1 text-xs font-bold tracking-[.08em] text-[#1F150C] sm:col-auto sm:row-auto dark:text-[#E1DCC9]">FSMS / 02</span>
+                <span class="col-start-1 row-start-2 min-w-0 sm:col-auto sm:row-auto"><strong class="block font-display text-xl font-semibold text-[#1F150C] sm:text-2xl dark:text-[#E1DCC9]">Lead Auditor—Food Safety Management Systems</strong><small class="mt-1 block text-sm opacity-75">ISO 22000 / FSSC 22000</small></span>
+                <span class="relative col-start-2 row-span-2 row-start-1 size-9 rounded-full border border-[#412D15]/30 transition group-open:rotate-45 sm:col-auto sm:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-[#412D15] after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-[#412D15] dark:border-[#E1DCC9]/30 dark:before:bg-[#E1DCC9] dark:after:bg-[#E1DCC9]" aria-hidden="true"></span>
               </summary>
-              <div class="grid gap-6 border-t border-navy-deep/15 px-4 py-6 sm:px-6 lg:grid-cols-[.82fr_1.18fr] lg:gap-10">
-                <div><p class="text-sm leading-6 text-slate-copy">Conduct FSMS audits across the food and feed supply chain, including HACCP plan verification and PRP assessment, in line with ISO 22000:2018 / FSSC 22000 requirements.</p><div class="mt-5 border-l-2 border-gold pl-4"><p class="font-mono text-[11px] tracking-[.1em] text-gold uppercase">Engagement</p><p class="mt-2 text-sm leading-6">Empanelled on a contract basis and compensated per audit man-day. Full-time opportunities may follow based on assignment volume.</p></div></div>
-                <div><p class="eyebrow text-[12px] text-gold sm:text-[13px]">Eligibility</p><ul class="mt-4 grid gap-3 text-sm leading-6 text-navy-deep"><li class="flex gap-3"><span class="text-gold">✓</span><span>IRCA / Exemplar Global certified FSMS Lead Auditor (ISO 22000:2018)</span></li><li class="flex gap-3"><span class="text-gold">✓</span><span>HACCP certification (mandatory)</span></li><li class="flex gap-3"><span class="text-gold">✓</span><span>FSSC 22000 scheme-specific training preferred</span></li><li class="flex gap-3"><span class="text-gold">✓</span><span>Bachelor's/Master's in Food Technology, Food Science, Dairy Technology or an allied field</span></li><li class="flex gap-3"><span class="text-gold">✓</span><span>Minimum 5 years' food industry / food safety experience</span></li></ul></div>
+              <div class="grid gap-6 border-t border-[#412D15]/20 px-5 py-6 sm:px-6 lg:grid-cols-[.82fr_1.18fr] lg:gap-10 dark:border-[#E1DCC9]/15">
+                <div><p class="text-sm leading-6 opacity-85">Conduct FSMS audits across the food and feed supply chain, including HACCP plan verification and PRP assessment, in line with ISO 22000:2018 / FSSC 22000 requirements.</p><div class="mt-5 border-l-2 border-[#412D15] pl-4 dark:border-[#E1DCC9]"><p class="text-[11px] font-semibold tracking-[.1em] uppercase opacity-75">Engagement</p><p class="mt-1.5 text-sm leading-6">Empanelled on a contract basis and compensated per audit man-day. Full-time opportunities may follow based on assignment volume.</p></div></div>
+                <div><p class="eyebrow opacity-75">Eligibility</p><ul class="mt-4 grid gap-3 text-sm leading-6"><li class="flex gap-3"><span class="font-bold">✓</span><span>IRCA / Exemplar Global certified FSMS Lead Auditor (ISO 22000:2018)</span></li><li class="flex gap-3"><span class="font-bold">✓</span><span>HACCP certification (mandatory)</span></li><li class="flex gap-3"><span class="font-bold">✓</span><span>FSSC 22000 scheme-specific training preferred</span></li><li class="flex gap-3"><span class="font-bold">✓</span><span>Bachelor's/Master's in Food Technology, Food Science, Dairy Technology or an allied field</span></li><li class="flex gap-3"><span class="font-bold">✓</span><span>Minimum 5 years' food industry / food safety experience</span></li></ul></div>
               </div>
             </details>
 
-            <details class="group reveal border border-navy-deep/20 bg-white">
-              <summary class="grid cursor-pointer list-none grid-cols-[1fr_36px] items-center gap-x-3 gap-y-2 p-4 marker:content-none sm:grid-cols-[76px_1fr_44px] sm:gap-4 sm:p-6">
-                <span class="col-start-1 row-start-1 font-mono text-[12px] font-semibold tracking-[.08em] text-gold sm:col-auto sm:row-auto">TECH / 03</span>
-                <span class="col-start-1 row-start-2 min-w-0 sm:col-auto sm:row-auto"><strong class="block font-display text-[22px] leading-[1.08] font-semibold tracking-[-.015em] uppercase sm:text-[28px]">Technical Expert—Food Processing &amp; Agri Sector</strong><small class="mt-1 block text-[13px] text-slate-copy sm:text-sm">Sector-specific technical input</small></span>
-                <span class="relative col-start-2 row-span-2 row-start-1 size-9 rounded-full border border-navy-deep/20 transition group-open:rotate-45 sm:col-auto sm:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-navy-deep after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-navy-deep" aria-hidden="true"></span>
+            <details class="group reveal rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+              <summary class="grid cursor-pointer list-none grid-cols-[1fr_36px] items-center gap-x-3 gap-y-2 p-5 marker:content-none sm:grid-cols-[84px_1fr_44px] sm:gap-4 sm:p-6">
+                <span class="col-start-1 row-start-1 text-xs font-bold tracking-[.08em] text-[#1F150C] sm:col-auto sm:row-auto dark:text-[#E1DCC9]">TECH / 03</span>
+                <span class="col-start-1 row-start-2 min-w-0 sm:col-auto sm:row-auto"><strong class="block font-display text-xl font-semibold text-[#1F150C] sm:text-2xl dark:text-[#E1DCC9]">Technical Expert—Food Processing &amp; Agri Sector</strong><small class="mt-1 block text-sm opacity-75">Sector-specific technical input</small></span>
+                <span class="relative col-start-2 row-span-2 row-start-1 size-9 rounded-full border border-[#412D15]/30 transition group-open:rotate-45 sm:col-auto sm:row-auto before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-3 before:-translate-1/2 before:bg-[#412D15] after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-3 after:-translate-1/2 after:rotate-90 after:bg-[#412D15] dark:border-[#E1DCC9]/30 dark:before:bg-[#E1DCC9] dark:after:bg-[#E1DCC9]" aria-hidden="true"></span>
               </summary>
-              <div class="grid gap-6 border-t border-navy-deep/15 px-4 py-6 sm:px-6 lg:grid-cols-[.82fr_1.18fr] lg:gap-10">
-                <div><p class="text-sm leading-6 text-slate-copy">Provide sector-specific technical input to audit teams on specialised processes such as food-processing lines, cold chain and agri-input formulation, supporting document review and technical evaluation.</p><div class="mt-5 border-l-2 border-gold pl-4"><p class="font-mono text-[11px] tracking-[.1em] text-gold uppercase">Engagement</p><p class="mt-2 text-sm leading-6">Empanelled on-call and compensated per assignment day.</p></div></div>
-                <div><p class="eyebrow text-[12px] text-gold sm:text-[13px]">Eligibility</p><ul class="mt-4 grid gap-3 text-sm leading-6 text-navy-deep"><li class="flex gap-3"><span class="text-gold">✓</span><span>Bachelor's/Master's in Food Technology, Food Science, Agricultural Engineering or an allied field</span></li><li class="flex gap-3"><span class="text-gold">✓</span><span>Minimum 8–10 years' relevant technical/industry experience</span></li><li class="flex gap-3"><span class="text-gold">✓</span><span>Working familiarity with GMP/GHP and sector-specific hazards and regulations</span></li></ul></div>
+              <div class="grid gap-6 border-t border-[#412D15]/20 px-5 py-6 sm:px-6 lg:grid-cols-[.82fr_1.18fr] lg:gap-10 dark:border-[#E1DCC9]/15">
+                <div><p class="text-sm leading-6 opacity-85">Provide sector-specific technical input to audit teams on specialised processes such as food-processing lines, cold chain and agri-input formulation, supporting document review and technical evaluation.</p><div class="mt-5 border-l-2 border-[#412D15] pl-4 dark:border-[#E1DCC9]"><p class="text-[11px] font-semibold tracking-[.1em] uppercase opacity-75">Engagement</p><p class="mt-1.5 text-sm leading-6">Empanelled on-call and compensated per assignment day.</p></div></div>
+                <div><p class="eyebrow opacity-75">Eligibility</p><ul class="mt-4 grid gap-3 text-sm leading-6"><li class="flex gap-3"><span class="font-bold">✓</span><span>Bachelor's/Master's in Food Technology, Food Science, Agricultural Engineering or an allied field</span></li><li class="flex gap-3"><span class="font-bold">✓</span><span>Minimum 8–10 years' relevant technical/industry experience</span></li><li class="flex gap-3"><span class="font-bold">✓</span><span>Working familiarity with GMP/GHP and sector-specific hazards and regulations</span></li></ul></div>
               </div>
             </details>
           </div>
         </div>
 
-        <article class="reveal mt-12 overflow-hidden border border-navy-deep/20 bg-white shadow-premium lg:mt-14">
-          <div class="grid grid-cols-[6px_1fr] sm:grid-cols-[8px_1fr]">
-            <div class="bg-gold" aria-hidden="true"></div>
-            <div class="grid min-w-0 gap-8 p-5 sm:p-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-12 lg:p-10">
-              <div>
-                <p class="eyebrow text-[12px] text-gold sm:text-[13px]">How to apply</p>
-                <h3 class="mt-3 font-display text-[30px] leading-[1.03] font-semibold tracking-[-.03em] uppercase sm:text-[38px]">Prepare your application.</h3>
-                <p class="mt-4 text-sm leading-6 text-slate-copy">Interested professionals meeting the eligibility criteria may submit the documents listed here.</p>
-                <div class="mt-6 border-y border-navy-deep/20 py-4"><p class="font-mono text-[11px] tracking-[.1em] text-gold uppercase">Application email</p><a class="mt-2 inline-block break-all text-base font-semibold text-navy-deep underline decoration-gold underline-offset-4 sm:text-lg" href="mailto:business@credencecertification.com">business@credencecertification.com</a></div>
-                <a class="primary-button mt-6 w-full text-center sm:w-auto" href="https://wa.me/917873112221?text=Hello%20Credence%20Certification%20Services%2C%20I%20would%20like%20the%20application%20details%20for%20auditor%20or%20technical%20expert%20empanelment." target="_blank" rel="noopener noreferrer"><svg class="size-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.447 4.434-9.884 9.888-9.884a9.81 9.81 0 0 1 7.021 2.91 9.81 9.81 0 0 1 2.898 7.027c-.003 5.45-4.445 9.887-9.884 9.887m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.304-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413Z"/></svg>Request application details</a>
+        <article class="reveal mt-12 overflow-hidden rounded-2xl border border-[#412D15]/25 bg-[#1F150C]/[0.06] shadow-sm lg:mt-14 dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+          <div class="grid min-w-0 gap-8 p-6 sm:p-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-12 lg:p-10">
+            <div>
+              <p class="eyebrow text-[#412D15]/75 dark:text-[#E1DCC9]/75">How to apply</p>
+              <h3 class="mt-3 font-display text-3xl font-bold text-[#1F150C] dark:text-[#E1DCC9]">Prepare your application.</h3>
+              <p class="mt-4 text-sm leading-6 opacity-85">Interested professionals meeting the eligibility criteria may submit the documents listed here.</p>
+              <div class="mt-6 border-y border-[#412D15]/20 py-4 dark:border-[#E1DCC9]/20">
+                <p class="text-[11px] font-semibold tracking-[.1em] uppercase opacity-75">Application email</p>
+                <a class="mt-1.5 inline-block break-all text-base font-semibold underline underline-offset-4" href="mailto:business@credencecertification.com">business@credencecertification.com</a>
               </div>
-              <div class="lg:border-l lg:border-navy-deep/20 lg:pl-10">
-                <p class="eyebrow text-[12px] text-gold sm:text-[13px]">Include with your application</p>
-                <ol class="mt-5 grid gap-3 text-sm leading-6 text-navy-deep"><li class="grid grid-cols-[30px_1fr] gap-3"><span class="font-mono text-[12px] font-semibold text-gold">01</span><span>Updated CV / resume</span></li><li class="grid grid-cols-[30px_1fr] gap-3"><span class="font-mono text-[12px] font-semibold text-gold">02</span><span>Copies of relevant certifications, including Lead Auditor, HACCP and scheme-specific training certificates</span></li><li class="grid grid-cols-[30px_1fr] gap-3"><span class="font-mono text-[12px] font-semibold text-gold">03</span><span>Proof of qualifying industry and audit experience</span></li><li class="grid grid-cols-[30px_1fr] gap-3"><span class="font-mono text-[12px] font-semibold text-gold">04</span><span>A brief note on the sectors and geographies you are available to cover</span></li></ol>
-                <div class="mt-6 bg-navy-deep p-4 text-white sm:p-5"><p class="font-mono text-[11px] tracking-[.1em] text-gold uppercase">Email subject line</p><p class="mt-2 font-display text-base font-semibold uppercase sm:text-lg">Empanelment – [Role Name]</p></div>
-                <p class="mt-6 text-sm leading-7 text-slate-copy">Shortlisted applicants will be evaluated against NABCB's published Competence Requirements Matrix for the relevant scheme before being confirmed for empanelment.</p>
-              </div>
+              <a class="btn-light-primary mt-6 w-full sm:w-auto" href="https://wa.me/917873112221?text=Hello%20Credence%20Certification%20Services%2C%20I%20would%20like%20the%20application%20details%20for%20auditor%20or%20technical%20expert%20empanelment." target="_blank" rel="noopener noreferrer">Request application details ↗</a>
+            </div>
+            <div class="lg:border-l lg:border-[#412D15]/20 lg:pl-10 dark:lg:border-[#E1DCC9]/20">
+              <p class="eyebrow text-[#412D15]/75 dark:text-[#E1DCC9]/75">Include with your application</p>
+              <ol class="mt-5 grid gap-3 text-sm leading-6"><li class="grid grid-cols-[30px_1fr] gap-3"><span class="font-bold">01</span><span>Updated CV / resume</span></li><li class="grid grid-cols-[30px_1fr] gap-3"><span class="font-bold">02</span><span>Copies of relevant certifications, including Lead Auditor, HACCP and scheme-specific training certificates</span></li><li class="grid grid-cols-[30px_1fr] gap-3"><span class="font-bold">03</span><span>Proof of qualifying industry and audit experience</span></li><li class="grid grid-cols-[30px_1fr] gap-3"><span class="font-bold">04</span><span>A brief note on the sectors and geographies you are available to cover</span></li></ol>
+              <div class="mt-6 rounded-xl bg-[#1F150C] p-4 text-[#E1DCC9] sm:p-5 dark:bg-[#000000]"><p class="text-[11px] font-semibold tracking-[.1em] text-[#E1DCC9]/75 uppercase">Email subject line</p><p class="mt-1.5 font-display text-lg font-semibold">Empanelment – [Role Name]</p></div>
+              <p class="mt-5 text-sm leading-6 opacity-80">Shortlisted applicants will be evaluated against NABCB's published Competence Requirements Matrix for the relevant scheme before being confirmed for empanelment.</p>
             </div>
           </div>
         </article>
 
-        <div class="reveal mt-5 grid gap-4 border border-navy-deep/20 bg-transparent p-5 text-sm leading-6 sm:p-6 lg:grid-cols-[.72fr_1.28fr] lg:items-center">
-          <p class="font-display text-lg font-semibold uppercase sm:text-xl">Independent. Impartial. Accredited.<br><span class="text-xl text-gold sm:text-2xl">That's Credence.</span></p>
-          <p class="text-slate-copy">This notice relates to empanelment for services planned or in preparation for accreditation. Certification services will be offered only upon receipt of applicable accreditation from NABCB / Foundation FSSC, as relevant to each scheme.</p>
+        <div class="reveal mt-6 grid gap-4 rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-5 text-sm leading-6 sm:p-6 lg:grid-cols-[.72fr_1.28fr] lg:items-center dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+          <p class="font-display text-lg font-bold text-[#1F150C] dark:text-[#E1DCC9]">Independent. Impartial. Accredited.<br>That's Credence.</p>
+          <p class="opacity-85">This notice relates to empanelment for services planned or in preparation for accreditation. Certification services will be offered only upon receipt of applicable accreditation from NABCB / Foundation FSSC, as relevant to each scheme.</p>
         </div>
       </div>
     </section>
 
-    <section class="section-pad bg-paper" id="resources" aria-labelledby="resources-title">
+    <section class="section-pad border-b border-[#412D15]/20 bg-[#1F150C]/[0.06] dark:border-[#E1DCC9]/15 dark:bg-[#1F150C]" id="resources" aria-labelledby="resources-title">
       <div class="section-shell">
-        <div class="reveal flex flex-col gap-6 border-b border-navy-deep/20 pb-8 md:flex-row md:items-end md:justify-between">
+        <div class="reveal flex flex-col gap-6 border-b border-[#412D15]/20 pb-8 md:flex-row md:items-end md:justify-between dark:border-[#E1DCC9]/20">
           <div>
-            <p class="eyebrow text-gold">Resources &amp; Insights</p>
-            <h2 class="mt-4 font-display text-[36px] leading-[1.02] font-semibold tracking-[-.035em] uppercase sm:text-[44px] lg:text-[56px]" id="resources-title">Export compliance briefings.</h2>
+            <p class="eyebrow text-[#412D15]/75 dark:text-[#E1DCC9]/75">Resources &amp; Insights</p>
+            <h2 class="mt-3 font-display text-[34px] leading-[1.08] font-bold text-[#1F150C] sm:text-[44px] dark:text-[#E1DCC9]" id="resources-title">Guidance for export-ready plants.</h2>
           </div>
-          <a href="resources/" class="inline-flex min-h-11 items-center gap-3 self-start rounded-lg border border-navy-deep/25 bg-white px-4 font-mono text-[11px] font-semibold text-navy-deep uppercase transition hover:border-gold hover:bg-gold">All resources &amp; insights ↗</a>
+          <div class="flex flex-wrap gap-3">
+            <a href="kalpi/" class="btn-light-outline">Read Kalpi Story →</a>
+            <a href="resources/" class="btn-light-primary">All resources &amp; insights ↗</a>
+          </div>
         </div>
 
-        <article class="reveal mt-10 grid overflow-hidden border border-navy-deep/20 bg-white shadow-premium lg:grid-cols-[.85fr_1.15fr]">
-          <div class="relative flex flex-col justify-between bg-navy-deep p-7 text-white sm:p-10">
+        <article class="reveal mt-10 grid overflow-hidden rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] shadow-sm lg:grid-cols-[.85fr_1.15fr] dark:border-[#E1DCC9]/20 dark:bg-[#000000]">
+          <div class="flex flex-col justify-between bg-[#1F150C] p-7 text-[#E1DCC9] sm:p-10">
             <div>
-              <div class="flex items-center justify-between border-b border-white/15 pb-4">
-                <span class="font-mono text-[11px] tracking-[.12em] text-gold uppercase">Insights · CBAM 2026</span>
-                <span class="font-mono text-[10px] text-white/50 uppercase">Nov 2026</span>
+              <div class="flex items-center justify-between border-b border-[#E1DCC9]/15 pb-4">
+                <span class="text-xs font-semibold tracking-[.12em] text-[#E1DCC9]/80 uppercase">Insights · CBAM 2026</span>
+                <span class="text-xs text-[#E1DCC9]/65">Nov 2026</span>
               </div>
-              <p class="mt-8 font-display text-3xl leading-[1.05] font-semibold uppercase sm:text-4xl">Definitive period began <span class="text-gold">1 January 2026.</span></p>
-              <p class="mt-4 text-sm leading-6 text-white/70">The first annual CBAM declaration covering 2026 imports is due by 30 September 2027. Data is being generated in Indian plants today.</p>
+              <p class="mt-8 font-display text-3xl leading-snug font-semibold">Definitive period began 1 January 2026.</p>
+              <p class="mt-4 text-sm leading-6 text-[#E1DCC9]/80">The first annual CBAM declaration covering 2026 imports is due by 30 September 2027. Data is being generated in Indian plants today.</p>
             </div>
-            <div class="mt-8 grid grid-cols-2 gap-4 border-t border-white/15 pt-5 font-mono text-[10px] uppercase">
-              <div><span class="block text-white/45">Declaration deadline</span><strong class="mt-1 block text-sm text-gold-light">30 Sep 2027</strong></div>
-              <div><span class="block text-white/45">Default mark-up</span><strong class="mt-1 block text-sm text-gold-light">Rising yearly</strong></div>
+            <div class="mt-8 grid grid-cols-2 gap-4 border-t border-[#E1DCC9]/15 pt-5 text-xs uppercase">
+              <div><span class="block text-[#E1DCC9]/65">Declaration deadline</span><strong class="mt-1 block text-sm font-semibold text-[#E1DCC9]">30 Sep 2027</strong></div>
+              <div><span class="block text-[#E1DCC9]/65">Default mark-up</span><strong class="mt-1 block text-sm font-semibold text-[#E1DCC9]">Rising yearly</strong></div>
             </div>
           </div>
 
           <div class="flex flex-col justify-between p-7 sm:p-10">
             <div>
-              <span class="gold-label">Featured briefing · Climate, Carbon &amp; Sustainability Assurance</span>
-              <h3 class="mt-4 font-display text-3xl leading-[1.08] font-semibold text-navy-deep uppercase sm:text-4xl">CBAM 2026: What Indian Exporters Must Do Before the 30 September 2027 Declaration</h3>
-              <p class="mt-5 text-[15px] leading-7 text-slate-copy">A practical guide for Indian manufacturers and exporters of steel, aluminium, cement, fertilisers, hydrogen and electricity—covering CN code applicability, monitoring boundaries, electricity emission factors, default-value mark-ups and pre-verification readiness.</p>
+              <span class="text-xs font-semibold tracking-[.12em] uppercase opacity-75">Featured briefing · Climate, Carbon &amp; Sustainability Assurance</span>
+              <h3 class="mt-4 font-display text-2xl leading-snug font-bold text-[#1F150C] sm:text-3xl dark:text-[#E1DCC9]">CBAM 2026: What Indian Exporters Must Do Before the 30 September 2027 Declaration</h3>
+              <p class="mt-4 text-[15px] leading-[1.66] opacity-85">A practical guide for Indian manufacturers and exporters of steel, aluminium, cement, fertilisers, hydrogen and electricity—covering CN code applicability, monitoring boundaries, electricity emission factors, default-value mark-ups and pre-verification readiness.</p>
             </div>
-            <div class="mt-8 flex flex-wrap items-center gap-4 border-t border-navy-deep/15 pt-6">
-              <a href="resources/cbam-2026-indian-exporters/" class="primary-button">Read the full briefing ↗</a>
-              <a href="services/cbam-verification/" class="inline-flex min-h-12 items-center gap-2 rounded-lg border border-navy-deep/25 px-5 py-3 font-mono text-xs font-semibold text-navy-deep uppercase transition hover:border-gold hover:bg-paper">CBAM Service Page →</a>
+            <div class="mt-8 flex flex-wrap items-center gap-4 border-t border-[#412D15]/20 pt-6 dark:border-[#E1DCC9]/15">
+              <a href="resources/cbam-2026-indian-exporters/" class="btn-light-primary">Read the full briefing ↗</a>
+              <a href="services/cbam-verification/" class="btn-light-outline">CBAM Service Page →</a>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section-pad bg-navy-deep text-white" id="contact" aria-labelledby="contact-title">
+    <section class="section-pad border-b border-[#E1DCC9]/15 bg-[#1F150C] bg-gradient-to-br from-[#1F150C] via-[#1F150C] to-[#000000] text-[#E1DCC9]" id="contact" aria-labelledby="contact-title">
       <div class="section-shell">
-        <header class="reveal text-center"><p class="eyebrow text-gold">Start a scope discussion</p><h2 class="section-heading text-white" id="contact-title">Ready to get certified?</h2><p class="section-intro text-white/55">No obligation. No consulting pitch. Just a clear conversation about your certification or verification scope.</p><div class="mt-6 flex flex-wrap justify-center gap-3"><a href="#contact-form" data-preset-scheme="CBAM" class="inline-flex min-h-11 items-center gap-3 rounded-lg border border-gold/60 bg-navy px-4 py-2 font-mono text-[11px] font-semibold text-gold-light uppercase transition hover:bg-gold hover:text-navy-deep">Get a Quote — CBAM Export Readiness ↗</a></div></header>
+        <header class="reveal text-center">
+          <p class="eyebrow text-[#E1DCC9]/80">Start a scope discussion</p>
+          <h2 class="section-heading text-[#E1DCC9]" id="contact-title">Ready to get certified?</h2>
+          <p class="mt-5 mx-auto max-w-2xl text-center text-[16px] leading-[1.66] text-[#E1DCC9]/80">No obligation. No consulting pitch. Just a clear conversation about your certification or verification scope.</p>
+          <div class="mt-6 flex flex-wrap justify-center gap-3">
+            <a href="#contact-form" data-preset-scheme="CBAM" class="btn-dark-primary">Get a Quote — CBAM Export Readiness ↗</a>
+          </div>
+        </header>
         <div class="mt-14 grid gap-12 md:mt-16 lg:grid-cols-[1.35fr_.65fr] lg:gap-16">
           <form class="reveal grid gap-5" id="contact-form" novalidate>
-            <div class="grid gap-5 sm:grid-cols-2"><label class="grid gap-2"><span class="font-mono text-[10px] tracking-[.08em] text-white/45 uppercase">Name</span><input class="min-h-12 rounded-lg border border-white/20 bg-white/[.035] px-4 text-white outline-none transition focus:border-gold" type="text" name="name" autocomplete="name" required></label><label class="grid gap-2"><span class="font-mono text-[10px] tracking-[.08em] text-white/45 uppercase">Organisation name</span><input class="min-h-12 rounded-lg border border-white/20 bg-white/[.035] px-4 text-white outline-none transition focus:border-gold" type="text" name="organisation" autocomplete="organization" required></label></div>
-            <div class="grid gap-5 sm:grid-cols-2"><label class="grid gap-2"><span class="font-mono text-[10px] tracking-[.08em] text-white/45 uppercase">Employee count</span><input class="min-h-12 rounded-lg border border-white/20 bg-white/[.035] px-4 text-white outline-none transition focus:border-gold" type="number" name="employees" min="1" inputmode="numeric"></label><label class="grid gap-2"><span class="font-mono text-[10px] tracking-[.08em] text-white/45 uppercase">Certification scheme</span><select class="min-h-12 rounded-lg border border-white/20 bg-navy-deep px-4 text-white outline-none transition focus:border-gold" name="scheme" required><option value="">Select a scheme</option><option value="CBAM Readiness &amp; Pre-Verification">CBAM Readiness &amp; Pre-Verification (EU/UK CBAM)</option><option>ISO 9001</option><option>FSSC 22000</option><option>ISO 50001</option><option>ISO 14001</option><option>ISO 45001</option><option>GHG Verification</option><option>ISO 22005</option><option>HACCP</option><option>SA 8000</option><option>GlobalG.A.P.</option></select></label></div>
-            <label class="grid gap-2"><span class="font-mono text-[10px] tracking-[.08em] text-white/45 uppercase">Message</span><textarea class="rounded-lg border border-white/20 bg-white/[.035] px-4 py-3 text-white outline-none transition focus:border-gold" name="message" rows="5" placeholder="Share your scope, location and preferred timeline"></textarea></label>
-            <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center"><button class="primary-button" type="submit"><svg class="size-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.447 4.434-9.884 9.888-9.884a9.81 9.81 0 0 1 7.021 2.91 9.81 9.81 0 0 1 2.898 7.027c-.003 5.45-4.445 9.887-9.884 9.887m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.304-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413Z"/></svg>Send on WhatsApp</button></div><div class="min-h-6 text-sm text-gold-light" id="form-status" role="status" aria-live="polite"></div>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <label class="grid gap-2"><span class="text-xs font-semibold tracking-[.08em] text-[#E1DCC9]/75 uppercase">Name</span><input class="min-h-12 rounded-lg border border-[#412D15]/35 bg-[#E1DCC9] px-4 text-[#412D15] outline-none transition focus:ring-2 focus:ring-[#E1DCC9]" type="text" name="name" autocomplete="name" required></label>
+              <label class="grid gap-2"><span class="text-xs font-semibold tracking-[.08em] text-[#E1DCC9]/75 uppercase">Organisation name</span><input class="min-h-12 rounded-lg border border-[#412D15]/35 bg-[#E1DCC9] px-4 text-[#412D15] outline-none transition focus:ring-2 focus:ring-[#E1DCC9]" type="text" name="organisation" autocomplete="organization" required></label>
+            </div>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <label class="grid gap-2"><span class="text-xs font-semibold tracking-[.08em] text-[#E1DCC9]/75 uppercase">Employee count</span><input class="min-h-12 rounded-lg border border-[#412D15]/35 bg-[#E1DCC9] px-4 text-[#412D15] outline-none transition focus:ring-2 focus:ring-[#E1DCC9]" type="number" name="employees" min="1" inputmode="numeric"></label>
+              <label class="grid gap-2"><span class="text-xs font-semibold tracking-[.08em] text-[#E1DCC9]/75 uppercase">Certification scheme</span><select class="min-h-12 rounded-lg border border-[#412D15]/35 bg-[#E1DCC9] px-4 font-medium text-[#412D15] outline-none transition focus:ring-2 focus:ring-[#E1DCC9]" name="scheme" required><option value="">Select a scheme</option><option value="CBAM Readiness &amp; Pre-Verification">CBAM Readiness &amp; Pre-Verification (EU/UK CBAM)</option><option>ISO 9001</option><option>FSSC 22000</option><option>ISO 50001</option><option>ISO 14001</option><option>ISO 45001</option><option>GHG Verification</option><option>ISO 22005</option><option>HACCP</option><option>SA 8000</option><option>GlobalG.A.P.</option></select></label>
+            </div>
+            <label class="grid gap-2"><span class="text-xs font-semibold tracking-[.08em] text-[#E1DCC9]/75 uppercase">Message</span><textarea class="rounded-lg border border-[#412D15]/35 bg-[#E1DCC9] px-4 py-3 text-[#412D15] placeholder-[#412D15]/60 outline-none transition focus:ring-2 focus:ring-[#E1DCC9]" name="message" rows="5" placeholder="Share your scope, location and preferred timeline"></textarea></label>
+            <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center"><button class="btn-dark-primary cursor-pointer" type="submit">Send on WhatsApp ↗</button></div>
+            <div class="min-h-6 text-sm text-[#E1DCC9]" id="form-status" role="status" aria-live="polite"></div>
           </form>
-          <aside class="reveal border-t-4 border-gold pt-6">
-            <p class="eyebrow text-gold">Direct contact</p>
-            <h3 class="mt-4 font-display text-3xl font-semibold uppercase">Credence Certification Services Pvt. Ltd.</h3>
-            <p class="mt-4 text-sm leading-7 text-white/50">Speak with our team about your certification scope, applicable standard and preferred assessment timeline.</p>
+          <aside class="reveal border-t-4 border-[#E1DCC9] pt-6">
+            <p class="eyebrow text-[#E1DCC9]/80">Direct contact</p>
+            <h3 class="mt-4 font-display text-2xl font-bold text-[#E1DCC9]">Credence Certification Services Pvt. Ltd.</h3>
+            <p class="mt-3 text-sm leading-6 text-[#E1DCC9]/75">Speak with our team about your certification scope, applicable standard and preferred assessment timeline.</p>
 
             <dl class="mt-8">
-              <div class="border-b border-white/15 py-5">
-                <dt class="font-mono text-[9px] tracking-[.1em] text-white/40 uppercase">Call our team</dt>
-                <dd class="mt-2"><a class="font-display text-2xl font-semibold text-gold-light" href="tel:+917873112221">+91 78731 12221</a></dd>
+              <div class="border-b border-[#E1DCC9]/15 py-5">
+                <dt class="text-[11px] font-semibold tracking-[.1em] text-[#E1DCC9]/65 uppercase">Call our team</dt>
+                <dd class="mt-1.5"><a class="font-display text-2xl font-semibold text-[#E1DCC9]" href="tel:+917873112221">+91 78731 12221</a></dd>
               </div>
-              <div class="border-b border-white/15 py-5">
-                <dt class="font-mono text-[9px] tracking-[.1em] text-white/40 uppercase">WhatsApp</dt>
-                <dd class="mt-2"><a class="font-display text-2xl font-semibold text-gold-light" href="https://wa.me/917873112221?text=Hello%20Credence%20Certification%20Services%2C%20I%20would%20like%20to%20discuss%20certification." target="_blank" rel="noopener noreferrer">+91 78731 12221</a></dd>
+              <div class="border-b border-[#E1DCC9]/15 py-5">
+                <dt class="text-[11px] font-semibold tracking-[.1em] text-[#E1DCC9]/65 uppercase">WhatsApp</dt>
+                <dd class="mt-1.5"><a class="font-display text-2xl font-semibold text-[#E1DCC9]" href="https://wa.me/917873112221?text=Hello%20Credence%20Certification%20Services%2C%20I%20would%20like%20to%20discuss%20certification." target="_blank" rel="noopener noreferrer">+91 78731 12221</a></dd>
               </div>
-              <div class="border-b border-white/15 py-5">
-                <dt class="font-mono text-[9px] tracking-[.1em] text-white/40 uppercase">Business email</dt>
-                <dd class="mt-2"><a class="break-all text-base font-semibold text-gold-light underline decoration-gold/60 underline-offset-4" href="mailto:business@credencecertification.com">business@credencecertification.com</a></dd>
+              <div class="border-b border-[#E1DCC9]/15 py-5">
+                <dt class="text-[11px] font-semibold tracking-[.1em] text-[#E1DCC9]/65 uppercase">Business email</dt>
+                <dd class="mt-1.5"><a class="break-all text-base font-semibold text-[#E1DCC9] underline decoration-[#E1DCC9]/55 underline-offset-4" href="mailto:business@credencecertification.com">business@credencecertification.com</a></dd>
               </div>
             </dl>
 
             <div class="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              <a class="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-gold bg-gold px-4 font-mono text-[11px] font-semibold text-navy-deep uppercase transition hover:-translate-y-0.5 hover:bg-gold-light" href="tel:+917873112221">
-                <svg class="size-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.7 15.7 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.7 3.8.7.6 0 1 .4 1 1v3.6c0 .6-.4 1-1 1A17.3 17.3 0 0 1 3 4c0-.6.4-1 1-1h3.6c.6 0 1 .4 1 1 0 1.3.2 2.6.7 3.8.1.4 0 .8-.2 1.1l-2.5 1.9Z"/></svg>
-                Call now
-              </a>
-              <a class="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-[#25D366] bg-[#25D366] px-4 font-mono text-[11px] font-semibold text-white uppercase transition hover:-translate-y-0.5 hover:bg-[#20bd5a]" href="https://wa.me/917873112221?text=Hello%20Credence%20Certification%20Services%2C%20I%20would%20like%20to%20discuss%20certification." target="_blank" rel="noopener noreferrer">
-                <svg class="size-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.447 4.434-9.884 9.888-9.884a9.81 9.81 0 0 1 7.021 2.91 9.81 9.81 0 0 1 2.898 7.027c-.003 5.45-4.445 9.887-9.884 9.887m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.304-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413Z"/></svg>
-                WhatsApp
-              </a>
+              <a class="btn-dark-primary w-full" href="tel:+917873112221">Call now</a>
+              <a class="btn-dark-outline w-full" href="https://wa.me/917873112221?text=Hello%20Credence%20Certification%20Services%2C%20I%20would%20like%20to%20discuss%20certification." target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </div>
           </aside>
         </div>
@@ -589,20 +773,69 @@
     </section>
   </main>
 
-  <footer class="bg-[#081827] px-5 pt-14 pb-24 text-white sm:px-8 sm:pb-6 lg:px-12">
-    <div class="mx-auto grid max-w-[1280px] gap-12 md:grid-cols-2 lg:grid-cols-[1.25fr_.6fr_.8fr_1fr]">
-      <div><a href="#home" class="flex items-center gap-3" aria-label="Credence home"><span class="grid size-10 shrink-0 place-items-center rounded-lg bg-paper p-1" aria-hidden="true"><svg viewBox="0 0 64 64" class="size-full"><path d="M44 16.5A19.5 19.5 0 1 0 44 47.5" fill="none" stroke="#142E50" stroke-width="7" stroke-linecap="round"/><path d="m26 32.5 6.5 6.5 13-15" fill="none" stroke="#C9920F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="grid gap-1 leading-none"><strong class="font-display text-lg tracking-[.12em] uppercase">Credence</strong><small class="font-mono text-[8px] tracking-[.16em] text-gold-light uppercase">Certification Services</small></span></a><p class="mt-6 max-w-sm text-sm leading-7 text-white/45">Independent Third-Party Certification, Verification &amp; Assessment Services</p><a class="mt-5 inline-block font-display text-2xl text-gold-light" href="tel:+917873112221">+91 78731 12221</a><a class="mt-3 block break-all text-sm text-white/55 transition hover:text-gold-light" href="mailto:business@credencecertification.com">business@credencecertification.com</a></div>
-      <div><h2 class="font-mono text-[10px] tracking-[.1em] text-gold uppercase">Navigate</h2><div class="mt-5 grid gap-2 text-sm text-white/55"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#process">Process</a><a href="#who-we-serve">Who we serve</a><a href="#empanelment">Empanelment</a><a href="resources/">Resources</a><a href="#contact">Contact</a></div></div>
-      <div><h2 class="font-mono text-[10px] tracking-[.1em] text-gold uppercase">Schemes</h2><div class="mt-5 grid gap-2 text-sm text-white/55"><a href="services/cbam-verification/" class="text-gold-light hover:underline">CBAM Verification</a><a href="#services">ISO 9001</a><a href="#services">FSSC 22000</a><a href="#services">ISO 50001</a><a href="#services">ISO 14001</a><a href="#services">ISO 45001</a><a href="#services">GHG verification</a></div></div>
-      <div><p class="font-display text-3xl leading-tight font-medium uppercase">Need clarity on your scope?</p><a href="#contact" class="mt-6 inline-flex min-h-12 items-center justify-between gap-8 rounded-lg border border-white/30 px-4 font-mono text-[11px] uppercase transition hover:border-gold hover:bg-gold hover:text-navy-deep">Request a quote <span aria-hidden="true">↗</span></a></div>
+  <footer class="border-t border-[#E1DCC9]/15 bg-[#000000] px-5 pt-14 pb-24 text-[#E1DCC9] sm:px-8 sm:pb-8 lg:px-12">
+    <div class="mx-auto grid max-w-[1280px] gap-10 md:grid-cols-2 lg:grid-cols-[1.25fr_.6fr_.8fr_1fr]">
+      <div>
+        <a href="#home" class="inline-flex items-center gap-3" aria-label="Credence home">
+          <span class="grid size-10 shrink-0 place-items-center rounded-lg border border-[#E1DCC9]/25 bg-[#E1DCC9] p-1" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="size-full"><path d="M44 16.5A19.5 19.5 0 1 0 44 47.5" fill="none" stroke="#1F150C" stroke-width="7" stroke-linecap="round"/><path d="m26 32.5 6.5 6.5 13-15" fill="none" stroke="#412D15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="grid gap-0.5 leading-none"><strong class="font-display text-lg font-bold tracking-[.06em] uppercase">Credence</strong><small class="text-[9px] tracking-[.14em] text-[#E1DCC9]/75 uppercase">Certification Services</small></span>
+        </a>
+        <p class="mt-5 max-w-sm text-sm leading-7 text-[#E1DCC9]/80">Independent Third-Party Certification, Verification &amp; Assessment Services</p>
+        <a class="mt-4 inline-block font-display text-xl font-semibold text-[#E1DCC9]" href="tel:+917873112221">+91 78731 12221</a>
+        <a class="mt-2 block break-all text-sm text-[#E1DCC9]/80 transition hover:text-[#E1DCC9]" href="mailto:business@credencecertification.com">business@credencecertification.com</a>
+      </div>
+      <div>
+        <h4 class="font-display text-xs font-semibold tracking-wider text-[#E1DCC9] uppercase">Navigate</h4>
+        <div class="mt-4 grid gap-2 text-sm text-[#E1DCC9]/80">
+          <a class="transition hover:text-[#E1DCC9]" href="#home">Home</a>
+          <a class="transition hover:text-[#E1DCC9]" href="#about">About</a>
+          <a class="transition hover:text-[#E1DCC9]" href="kalpi/">Kalpi Story</a>
+          <a class="transition hover:text-[#E1DCC9]" href="#services">Services</a>
+          <a class="transition hover:text-[#E1DCC9]" href="#process">Process</a>
+          <a class="transition hover:text-[#E1DCC9]" href="#who-we-serve">Who we serve</a>
+          <a class="transition hover:text-[#E1DCC9]" href="#empanelment">Empanelment</a>
+          <a class="transition hover:text-[#E1DCC9]" href="resources/">Resources</a>
+          <a class="transition hover:text-[#E1DCC9]" href="#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-display text-xs font-semibold tracking-wider text-[#E1DCC9] uppercase">Schemes</h4>
+        <div class="mt-4 grid gap-2 text-sm text-[#E1DCC9]/80">
+          <a class="font-semibold text-[#E1DCC9] transition hover:underline" href="services/cbam-verification/">CBAM Verification</a>
+          <a class="transition hover:text-[#E1DCC9]" href="#services-directory">ISO 9001</a>
+          <a class="transition hover:text-[#E1DCC9]" href="#services-directory">FSSC 22000</a>
+          <a class="transition hover:text-[#E1DCC9]" href="#services-directory">ISO 50001</a>
+          <a class="transition hover:text-[#E1DCC9]" href="#services-directory">ISO 14001</a>
+          <a class="transition hover:text-[#E1DCC9]" href="#services-directory">ISO 45001</a>
+          <a class="transition hover:text-[#E1DCC9]" href="#services-directory">GHG verification</a>
+        </div>
+      </div>
+      <div>
+        <p class="font-display text-2xl leading-tight font-semibold text-[#E1DCC9]">Need clarity on your scope?</p>
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          <a href="#contact" class="inline-flex items-center rounded-lg bg-[#E1DCC9] px-4 py-2 text-xs font-semibold text-[#000000] transition hover:bg-[#E1DCC9]/90">Request a quote ↗</a>
+          <a href="services/cbam-verification/" class="inline-flex items-center rounded-lg border border-[#E1DCC9]/55 px-4 py-2 text-xs font-semibold text-[#E1DCC9] transition hover:bg-[#E1DCC9] hover:text-[#000000]">CBAM Readiness →</a>
+        </div>
+      </div>
     </div>
-    <div class="mx-auto mt-10 flex max-w-[1280px] flex-col gap-3 border-t border-white/15 pt-5 font-mono text-[9px] text-white/30 sm:flex-row sm:justify-between"><p>© <span id="year">2026</span> Credence Certification Services Pvt. Ltd. All rights reserved.</p><a href="#top">Back to top ↑</a></div>
+    <div class="mx-auto mt-10 flex max-w-[1280px] flex-col gap-3 border-t border-[#E1DCC9]/20 pt-5 text-xs text-[#E1DCC9]/75 sm:flex-row sm:items-center sm:justify-between">
+      <p>© <span id="year">2026</span> Credence Certification Services Pvt. Ltd. All rights reserved.</p>
+      <a class="hover:text-[#E1DCC9]" href="#top">Back to top ↑</a>
+    </div>
   </footer>
 
-  <div class="fixed right-3 bottom-3 z-40 flex flex-col-reverse items-center gap-2 rounded-full border border-white/15 bg-navy-deep/90 p-1.5 shadow-xl backdrop-blur sm:right-5 sm:bottom-5 sm:grid sm:justify-items-end sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none" aria-label="Quick contact options">
-    <div class="float-group relative flex items-center"><span class="float-tooltip pointer-events-none absolute right-16 hidden rounded-md bg-navy-deep px-3 py-2 font-mono text-[10px] whitespace-nowrap text-white shadow-lg sm:block">WhatsApp</span><a class="grid size-11 place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition duration-200 hover:-translate-y-1 sm:size-14" href="https://wa.me/917873112221?text=Hello%20Credence%20Certification%20Services%2C%20I%20would%20like%20to%20discuss%20certification." target="_blank" rel="noopener noreferrer" aria-label="Chat with Credence on WhatsApp"><svg class="size-5 fill-current sm:size-6" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.447 4.434-9.884 9.888-9.884a9.81 9.81 0 0 1 7.021 2.91 9.81 9.81 0 0 1 2.898 7.027c-.003 5.45-4.445 9.887-9.884 9.887m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.304-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413Z"/></svg></a></div>
-    <div class="float-group relative flex items-center"><span class="float-tooltip pointer-events-none absolute right-16 hidden rounded-md bg-navy-deep px-3 py-2 font-mono text-[10px] whitespace-nowrap text-white shadow-lg sm:block">Call now</span><a class="grid size-11 place-items-center rounded-full border-2 border-gold bg-navy text-white shadow-lg transition duration-200 hover:-translate-y-1 sm:size-14" href="tel:+917873112221" aria-label="Call Credence at plus 91 78731 12221"><svg class="size-5 fill-current sm:size-6" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.7 15.7 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.7 3.8.7.6 0 1 .4 1 1v3.6c0 .6-.4 1-1 1A17.3 17.3 0 0 1 3 4c0-.6.4-1 1-1h3.6c.6 0 1 .4 1 1 0 1.3.2 2.6.7 3.8.1.4 0 .8-.2 1.1l-2.5 1.9Z"/></svg></a></div>
-    <button class="back-to-top absolute right-1.5 bottom-28 grid size-11 place-items-center rounded-full bg-gold text-navy-deep shadow-lg transition duration-200 hover:-translate-y-1 sm:static sm:size-12" id="back-to-top" type="button" aria-label="Back to top"><svg class="size-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5-7 7 1.4 1.4 4.6-4.6V20h2V8.8l4.6 4.6L19 12l-7-7Z"/></svg></button>
+  <div class="fixed right-5 bottom-5 z-50 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6" aria-label="Quick contact options">
+    <button class="back-to-top flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#E1DCC9]/45 bg-[#1F150C] text-[#E1DCC9] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#000000]" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    </button>
+    <div class="float-group relative flex items-center">
+      <span class="float-tooltip pointer-events-none absolute right-full mr-3 hidden rounded-lg border border-[#412D15]/30 bg-[#E1DCC9] px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-[#412D15] shadow-md dark:border-[#E1DCC9]/25 dark:bg-[#1F150C] dark:text-[#E1DCC9] sm:inline-block">WhatsApp · +91 78731 12221</span>
+      <a class="flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[#E1DCC9]/50 bg-[#1F150C] text-[#E1DCC9] shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#000000]" href="https://wa.me/917873112221?text=Hello%20Credence%20Certification%20Services%2C%20I%20would%20like%20to%20discuss%20certification." target="_blank" rel="noopener noreferrer" aria-label="Chat with Credence on WhatsApp">
+        <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.89 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+      </a>
+    </div>
   </div>
 </body>
 </html>

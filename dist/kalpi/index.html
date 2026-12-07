@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en" class="light scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet Kalpi: the weaver bird mascot connecting five organisations—Kalpavriksh, Basal, Via Nova, Credence Certification Services and Realloop Advisory—into one ecosystem.">
+  <meta name="theme-color" content="#1F150C">
+  <title>Kalpi Story | Credence Certification Services</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/credence-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    (function(){try{var t=localStorage.getItem('credence-theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.classList.remove('light');}}catch(e){}})();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+
+    :root {
+      --brand-black: #000000;
+      --brand-espresso: #1f150c;
+      --brand-umber: #412d15;
+      --brand-parchment: #e1dcc9;
+      --background: 47 28% 84%;
+      --foreground: 33 51% 17%;
+      --surface-subtle: 47 28% 84%;
+      --surface-mint: 43 24% 80%;
+      --card: 47 28% 84%;
+      --card-foreground: 33 51% 17%;
+      --popover: 47 28% 84%;
+      --popover-foreground: 33 51% 17%;
+      --primary: 28 44% 9%;
+      --primary-foreground: 47 28% 84%;
+      --secondary: 33 51% 17%;
+      --secondary-foreground: 47 28% 84%;
+      --muted: 43 24% 80%;
+      --muted-foreground: 33 51% 17%;
+      --accent: 28 44% 9%;
+      --accent-foreground: 47 28% 84%;
+      --border: 33 30% 62%;
+      --input: 33 30% 62%;
+      --ring: 28 44% 9%;
+    }
+    .dark {
+      --background: 0 0% 0%;
+      --foreground: 47 28% 84%;
+      --surface-subtle: 28 44% 9%;
+      --surface-mint: 28 44% 9%;
+      --card: 28 44% 9%;
+      --card-foreground: 47 28% 84%;
+      --popover: 28 44% 9%;
+      --popover-foreground: 47 28% 84%;
+      --primary: 47 28% 84%;
+      --primary-foreground: 0 0% 0%;
+      --secondary: 33 51% 17%;
+      --secondary-foreground: 47 28% 84%;
+      --muted: 28 44% 9%;
+      --muted-foreground: 47 22% 72%;
+      --accent: 33 51% 17%;
+      --accent-foreground: 47 28% 84%;
+      --border: 33 45% 24%;
+      --input: 33 45% 24%;
+      --ring: 47 28% 84%;
+    }
+
+    @theme {
+      --color-background: hsl(var(--background));
+      --color-foreground: hsl(var(--foreground));
+      --font-display: "Poppins", sans-serif;
+      --font-sans: "Inter", sans-serif;
+      --shadow-premium: 0 24px 60px rgba(31, 21, 12, .16);
+    }
+
+    @layer base {
+      html { scroll-padding-top: 6.5rem; }
+      body {
+        background-color: hsl(var(--background));
+        color: hsl(var(--foreground));
+        font-family: "Inter", sans-serif;
+        font-size: 15px;
+        line-height: 1.66;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        font-family: "Poppins", sans-serif;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+      :focus-visible { outline: 2px solid #412D15; outline-offset: 3px; }
+      .dark :focus-visible { outline-color: #E1DCC9; }
+    }
+
+    @layer components {
+      .section-shell { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12; }
+      .eyebrow { @apply font-display text-[13px] font-semibold tracking-[.22em] uppercase; }
+    }
+
+    .nav-link.active { background-color: #1F150C; color: #E1DCC9; font-weight: 600; }
+    .dark .nav-link.active { background-color: #E1DCC9; color: #000000; }
+    [data-dropdown].is-open [data-dropdown-panel] { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
+    [data-dropdown].is-open [data-dropdown-caret] { transform: rotate(180deg); }
+    .mobile-nav.open { opacity: 1; visibility: visible; transform: translateY(0); }
+    .mobile-toggle[aria-expanded="true"] .menu-line:nth-of-type(1) { transform: translateY(7px) rotate(45deg); }
+    .mobile-toggle[aria-expanded="true"] .menu-line:nth-of-type(2) { opacity: 0; transform: scaleX(.35); }
+    .mobile-toggle[aria-expanded="true"] .menu-line:nth-of-type(3) { transform: translateY(-7px) rotate(-45deg); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.75,.2,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .back-to-top { opacity: 0; visibility: hidden; transform: translateY(8px); }
+    .back-to-top.show { opacity: 1; visibility: visible; transform: none; }
+    .float-tooltip { opacity: 0; visibility: hidden; transform: translateX(6px); transition: .2s ease; }
+    .float-group:hover .float-tooltip { opacity: 1; visibility: visible; transform: translateX(0); }
+  </style>
+  <script src="../script.js" defer></script>
+</head>
+<body class="min-h-screen bg-[#E1DCC9] font-sans text-[#412D15] antialiased dark:bg-[#000000] dark:text-[#E1DCC9]">
+  <div aria-hidden="true" class="pointer-events-none fixed top-0 left-0 z-50 h-[2.5px] w-full bg-transparent">
+    <div data-scroll-progress class="h-full w-0 bg-gradient-to-r from-[#412D15] via-[#1F150C] to-[#000000] transition-[width] duration-150 ease-out dark:from-[#E1DCC9] dark:to-[#E1DCC9]"></div>
+  </div>
+
+  <a href="#main-content" class="fixed -top-20 left-4 z-[200] rounded-lg bg-[#1F150C] px-4 py-3 text-xs font-semibold text-[#E1DCC9] transition-[top] focus:top-4 dark:bg-[#E1DCC9] dark:text-[#000000]">Skip to content</a>
+
+  <header class="site-header sticky top-0 z-40 w-full border-b border-[#412D15]/25 bg-[#E1DCC9] text-[#412D15] transition-all duration-300 dark:border-[#E1DCC9]/15 dark:bg-[#000000] dark:text-[#E1DCC9]">
+    <div class="hidden border-b border-[#412D15]/30 bg-[#1F150C] text-[#E1DCC9] sm:block dark:border-[#E1DCC9]/15">
+      <div class="section-shell flex h-9 items-center justify-between text-xs">
+        <div class="flex items-center gap-2">
+          <span class="inline-block h-2 w-2 rounded-full bg-[#E1DCC9] animate-pulse" aria-hidden="true"></span>
+          <span class="font-medium tracking-wide">Independent third-party certification · Impartial &amp; competent</span>
+        </div>
+        <div class="flex items-center gap-5">
+          <a href="tel:+917873112221" class="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-[#E1DCC9]/75">+91 78731 12221</a>
+          <a href="mailto:business@credencecertification.com" class="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-[#E1DCC9]/75">business@credencecertification.com</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-shell relative z-50 flex h-16 items-center justify-between gap-3 sm:h-[72px]">
+      <a href="../index.html#home" class="flex shrink-0 items-center gap-3" aria-label="Credence Certification Services home">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg border border-[#412D15]/25 bg-[#E1DCC9] p-1 shadow-sm dark:border-[#E1DCC9]/25" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="size-full"><path d="M44 16.5A19.5 19.5 0 1 0 44 47.5" fill="none" stroke="#1F150C" stroke-width="7" stroke-linecap="round"/><path d="m26 32.5 6.5 6.5 13-15" fill="none" stroke="#412D15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="grid gap-0.5 leading-none">
+          <strong class="font-display text-base font-bold tracking-[.06em] uppercase sm:text-lg">Credence</strong>
+          <small class="text-[9px] font-semibold tracking-[.14em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">Certification Services</small>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-0.5 xl:flex" aria-label="Primary navigation">
+        <a class="nav-link rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-[#412D15]/10 hover:text-[#000000] dark:hover:bg-[#E1DCC9]/10 dark:hover:text-[#E1DCC9]" href="../index.html#home">Home</a>
+        <a class="nav-link rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-[#412D15]/10 hover:text-[#000000] dark:hover:bg-[#E1DCC9]/10 dark:hover:text-[#E1DCC9]" href="../index.html#about">About</a>
+        <a class="nav-link active rounded-lg px-2.5 py-1.5 text-[13px] whitespace-nowrap transition-all duration-200" href="./" aria-current="page">Kalpi Story</a>
+        <div class="relative" data-dropdown>
+          <button type="button" class="nav-link inline-flex cursor-pointer items-center gap-1 rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-[#412D15]/10 hover:text-[#000000] dark:hover:bg-[#E1DCC9]/10 dark:hover:text-[#E1DCC9]" data-dropdown-toggle aria-expanded="false" aria-haspopup="true">Services <span data-dropdown-caret class="text-[10px] transition-transform duration-200" aria-hidden="true">▾</span></button>
+          <div class="pointer-events-none invisible absolute top-full left-0 z-50 mt-2 w-80 -translate-y-1.5 rounded-xl border border-[#412D15]/25 bg-[#E1DCC9] p-3 text-left shadow-premium opacity-0 transition duration-200 dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]" data-dropdown-panel role="menu">
+            <a href="../index.html#services" class="block rounded-lg px-3 py-2.5 transition hover:bg-[#412D15]/10 dark:hover:bg-[#E1DCC9]/10" role="menuitem">
+              <span class="block text-[10px] font-semibold tracking-[.14em] text-[#412D15]/70 uppercase dark:text-[#E1DCC9]/70">Certification portfolio</span>
+              <span class="mt-0.5 block font-display text-sm font-semibold text-[#1F150C] dark:text-[#E1DCC9]">All Certification Schemes</span>
+            </a>
+            <div class="my-2 border-t border-[#412D15]/20 dark:border-[#E1DCC9]/15"></div>
+            <p class="px-3 pt-1 pb-1.5 text-[10px] font-semibold tracking-[.12em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">Climate, Carbon &amp; Sustainability Assurance</p>
+            <a href="../services/cbam-verification/" class="block rounded-lg border border-[#412D15]/30 bg-[#1F150C] p-3 text-[#E1DCC9] transition hover:bg-[#000000] dark:border-[#E1DCC9]/25 dark:bg-[#000000] dark:hover:bg-[#E1DCC9] dark:hover:text-[#000000]" role="menuitem">
+              <span class="flex items-center justify-between gap-2">
+                <span class="font-display text-sm font-semibold">CBAM Verification</span>
+                <span class="rounded bg-[#E1DCC9] px-1.5 py-0.5 text-[9px] font-semibold text-[#000000] uppercase">EU / UK</span>
+              </span>
+              <span class="mt-1 block text-xs leading-5 opacity-80">Readiness &amp; pre-verification of embedded emissions for exporters</span>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-[#412D15]/10 hover:text-[#000000] dark:hover:bg-[#E1DCC9]/10 dark:hover:text-[#E1DCC9]" href="../index.html#process">Process</a>
+        <a class="nav-link rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-[#412D15]/10 hover:text-[#000000] dark:hover:bg-[#E1DCC9]/10 dark:hover:text-[#E1DCC9]" href="../index.html#who-we-serve">Who we serve</a>
+        <a class="nav-link rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-[#412D15]/10 hover:text-[#000000] dark:hover:bg-[#E1DCC9]/10 dark:hover:text-[#E1DCC9]" href="../index.html#empanelment">Empanelment</a>
+        <a class="nav-link rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-[#412D15]/10 hover:text-[#000000] dark:hover:bg-[#E1DCC9]/10 dark:hover:text-[#E1DCC9]" href="../resources/">Resources</a>
+      </nav>
+
+      <div class="hidden items-center gap-2 xl:flex">
+        <div role="group" aria-label="Theme mode switcher" class="inline-flex items-center rounded-full border border-[#412D15]/30 bg-[#1F150C]/10 p-1 shadow-inner dark:border-[#E1DCC9]/25 dark:bg-[#1F150C]">
+          <button type="button" data-theme-btn="light" aria-pressed="true" title="Light Mode" class="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold transition-all duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <span>Light</span>
+          </button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark Mode" class="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold transition-all duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>Dark</span>
+          </button>
+        </div>
+        <a href="../index.html#contact" class="inline-flex h-9 items-center justify-center rounded-lg border border-[#412D15] bg-transparent px-3.5 text-xs font-semibold text-[#412D15] transition-all duration-200 hover:bg-[#412D15] hover:text-[#E1DCC9] dark:border-[#E1DCC9]/65 dark:text-[#E1DCC9] dark:hover:bg-[#E1DCC9] dark:hover:text-[#000000]">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-2 xl:hidden">
+        <div role="group" aria-label="Theme mode switcher" class="inline-flex items-center rounded-full border border-[#412D15]/30 bg-[#1F150C]/10 p-1 shadow-inner dark:border-[#E1DCC9]/25 dark:bg-[#1F150C]">
+          <button type="button" data-theme-btn="light" aria-pressed="true" title="Light Mode" class="inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold transition-all duration-200"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark Mode" class="inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold transition-all duration-200"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+        </div>
+        <button class="mobile-toggle grid size-9 shrink-0 place-items-center rounded-lg border border-[#412D15] bg-transparent text-[#412D15] transition duration-200 hover:bg-[#412D15] hover:text-[#E1DCC9] dark:border-[#E1DCC9]/65 dark:text-[#E1DCC9] dark:hover:bg-[#E1DCC9] dark:hover:text-[#000000]" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation">
+          <span class="menu-label sr-only">Open navigation</span>
+          <span class="relative block h-4 w-5" aria-hidden="true"><i class="menu-line absolute top-0 left-0 block h-0.5 w-5 rounded-full bg-current transition duration-200"></i><i class="menu-line absolute top-[7px] left-0 block h-0.5 w-5 rounded-full bg-current transition duration-200"></i><i class="menu-line absolute top-[14px] left-0 block h-0.5 w-5 rounded-full bg-current transition duration-200"></i></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav invisible fixed inset-0 z-40 flex -translate-y-3 flex-col overflow-y-auto bg-[#E1DCC9] px-5 pt-24 pb-8 text-[#412D15] opacity-0 transition duration-200 dark:bg-[#000000] dark:text-[#E1DCC9] xl:hidden" id="mobile-nav" aria-label="Mobile navigation">
+      <p class="eyebrow mb-3 text-[#412D15]/75 dark:text-[#E1DCC9]/75">Navigation</p>
+      <div class="grid">
+        <a class="flex items-center justify-between border-b border-[#412D15]/20 py-3 font-display text-xl font-semibold dark:border-[#E1DCC9]/15" href="../index.html#home">Home <span>→</span></a>
+        <a class="flex items-center justify-between border-b border-[#412D15]/20 py-3 font-display text-xl font-semibold dark:border-[#E1DCC9]/15" href="../index.html#about">About <span>→</span></a>
+        <a class="flex items-center justify-between border-b border-[#412D15]/20 py-3 font-display text-xl font-semibold dark:border-[#E1DCC9]/15" href="./">Kalpi Story <span>•</span></a>
+        <a class="flex items-center justify-between border-b border-[#412D15]/20 py-3 font-display text-xl font-semibold dark:border-[#E1DCC9]/15" href="../services/cbam-verification/">CBAM Verification <span>↗</span></a>
+        <a class="flex items-center justify-between border-b border-[#412D15]/20 py-3 font-display text-xl font-semibold dark:border-[#E1DCC9]/15" href="../resources/">Resources <span>→</span></a>
+        <a class="flex items-center justify-between border-b border-[#412D15]/20 py-3 font-display text-xl font-semibold dark:border-[#E1DCC9]/15" href="../index.html#contact">Contact <span>→</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="border-b border-[#412D15]/30 bg-[#1F150C] bg-gradient-to-br from-[#1F150C] via-[#1F150C] to-[#000000] py-14 text-[#E1DCC9] sm:py-20">
+      <div class="section-shell grid items-center gap-12 lg:grid-cols-12">
+        <div class="text-left lg:col-span-7">
+          <div class="mb-6 font-display text-[13px] font-semibold tracking-[0.22em] text-[#E1DCC9]/80 uppercase">One Ecosystem • One Purpose</div>
+          <h1 class="font-display text-4xl leading-[1.12] font-bold tracking-[-0.035em] text-[#E1DCC9] sm:text-6xl lg:text-[4.25rem]">Meet Kalpi.<br><span class="text-[#E1DCC9]/80">Many strands. One strong nest.</span></h1>
+          <p class="mt-6 max-w-[30em] text-lg leading-relaxed text-[#E1DCC9]/85 sm:text-xl">A small weaver bird who joins five organisations into one story, and shows everyone who meets us that they belong to the same nest.</p>
+          <a href="#positioning" class="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[#E1DCC9] px-6 py-3.5 font-display text-base font-semibold text-[#000000] shadow-lg transition-all duration-200 hover:bg-[#E1DCC9]/90">Read the story ↓</a>
+          <div class="mt-10 flex gap-1.5" aria-hidden="true">
+            <span class="block h-1.5 max-w-[64px] flex-1 rounded bg-[#12805c]"></span>
+            <span class="block h-1.5 max-w-[64px] flex-1 rounded bg-[#8dbb3f]"></span>
+            <span class="block h-1.5 max-w-[64px] flex-1 rounded bg-[#2390ad]"></span>
+            <span class="block h-1.5 max-w-[64px] flex-1 rounded bg-[#e9a23b]"></span>
+            <span class="block h-1.5 max-w-[64px] flex-1 rounded bg-[#c9492f]"></span>
+          </div>
+        </div>
+
+        <div class="order-first flex justify-center lg:order-last lg:col-span-5">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Kalpi, a baya weaver bird mascot perched on a branch with five coloured leaves" class="h-auto w-full max-w-[300px] drop-shadow-[0_18px_40px_rgba(0,0,0,0.45)] sm:max-w-[420px]">
+            <circle cx="300" cy="300" r="286" fill="#f6f5ec" stroke="#0f6b6b" stroke-width="14"></circle>
+            <path d="M92 448Q300 482 508 436" fill="none" stroke="#12382d" stroke-width="18" stroke-linecap="round"></path>
+            <g transform="translate(152 466) rotate(128)"><path d="M0 0C14-26 46-28 64 0C46 28 14 26 0 0Z" fill="#c9492f"></path><path d="M6 0H46" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"></path></g>
+            <g transform="translate(218 478) rotate(103)"><path d="M0 0C14-26 46-28 64 0C46 28 14 26 0 0Z" fill="#e9a23b"></path><path d="M6 0H46" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"></path></g>
+            <g transform="translate(300 472) rotate(90)"><path d="M0 0C14-26 46-28 64 0C46 28 14 26 0 0Z" fill="#12805c"></path><path d="M6 0H46" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"></path></g>
+            <g transform="translate(390 468) rotate(72)"><path d="M0 0C14-26 46-28 64 0C46 28 14 26 0 0Z" fill="#2390ad"></path><path d="M6 0H46" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"></path></g>
+            <g transform="translate(460 452) rotate(45)"><path d="M0 0C14-26 46-28 64 0C46 28 14 26 0 0Z" fill="#8dbb3f"></path><path d="M6 0H46" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"></path></g>
+            <path d="M216 358L98 396Q112 414 134 412L120 436Q190 440 262 398Z" fill="#13294b"></path>
+            <path d="M335 112C426 112 470 180 458 252C478 346 420 436 312 436C218 436 168 374 184 308C196 258 232 246 234 208C238 150 276 112 335 112Z" fill="#ffc83d"></path>
+            <path d="M340 270C420 280 446 330 424 372C396 424 320 430 276 408C352 392 372 330 340 270Z" fill="#fff0bd"></path>
+            <path d="M318 116Q310 76 344 62Q342 92 356 112Q368 82 400 84Q380 98 382 126Z" fill="#e9a23b"></path>
+            <path d="M270 196C292 168 338 178 362 200C388 176 436 174 454 214C458 260 414 288 362 276C310 292 262 252 270 196Z" fill="#5a3d2b"></path>
+            <circle cx="322" cy="215" r="27" fill="#fff"></circle><circle cx="326" cy="218" r="17" fill="#13294b"></circle><circle cx="332" cy="210" r="6" fill="#fff"></circle>
+            <circle cx="408" cy="215" r="27" fill="#fff"></circle><circle cx="412" cy="218" r="17" fill="#13294b"></circle><circle cx="418" cy="210" r="6" fill="#fff"></circle>
+            <path d="M340 244Q368 230 398 244Q388 276 368 292Q348 274 340 244Z" fill="#c9492f"></path>
+            <path d="M346 251Q369 262 392 251" fill="none" stroke="#7e2a18" stroke-width="4" stroke-linecap="round"></path>
+            <path d="M232 268C300 262 344 306 338 372C292 410 220 398 176 372C208 362 208 346 196 338C224 334 224 318 210 308C232 306 238 290 232 268Z" fill="#0f6b6b"></path>
+            <path d="M240 298Q292 310 308 360M226 330Q262 340 278 372" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"></path>
+            <path d="M278 428V458M262 462L278 450L294 462M356 426V455M340 459L356 447L372 459" fill="none" stroke="#c9492f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M392 253C516 262 546 330 500 372C466 402 424 372 448 346C478 318 530 356 508 436" fill="none" stroke="#e9a23b" stroke-width="7" stroke-linecap="round"></path>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="positioning" class="border-b border-[#412D15]/20 bg-[#E1DCC9] py-16 sm:py-20 dark:border-[#E1DCC9]/15 dark:bg-[#000000]">
+      <div class="section-shell">
+        <div class="reveal">
+          <div class="eyebrow text-[#412D15]/80 dark:text-[#E1DCC9]/80">Positioning</div>
+          <h2 class="mt-3.5 mb-5 font-display text-3xl font-semibold text-[#412D15] sm:text-5xl dark:text-[#E1DCC9]">The shared face of the ecosystem</h2>
+          <p class="max-w-[28em] font-display text-xl leading-[1.4] font-semibold text-[#1F150C] sm:text-3xl dark:text-[#E1DCC9]">Kalpi is the builder who connects community, enterprise, strategy, trust and insight, so that five organisations read as one ecosystem with one purpose.</p>
+        </div>
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+          <div class="reveal rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-7 shadow-sm dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+            <h3 class="mb-2.5 font-display text-xl font-semibold text-[#412D15] dark:text-[#E1DCC9]">Role</h3>
+            <p class="text-[16px] leading-relaxed text-[#412D15]/85 dark:text-[#E1DCC9]/85">Kalpi links the companies. Each one keeps its own logo and identity; Kalpi shows what they share. Think of the mascot as the thread, not the label.</p>
+          </div>
+          <div class="reveal rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-7 shadow-sm dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+            <h3 class="mb-2.5 font-display text-xl font-semibold text-[#412D15] dark:text-[#E1DCC9]">Personality</h3>
+            <p class="text-[16px] leading-relaxed text-[#412D15]/85 dark:text-[#E1DCC9]/85">Hardworking, wise, trustworthy and optimistic. Kalpi never boasts. It gets on with weaving and invites others to help.</p>
+          </div>
+          <div class="reveal rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-7 shadow-sm dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+            <h3 class="mb-2.5 font-display text-xl font-semibold text-[#412D15] dark:text-[#E1DCC9]">Voice</h3>
+            <p class="text-[16px] leading-relaxed text-[#412D15]/85 dark:text-[#E1DCC9]/85">Warm, plain and confident. Short sentences that a farmer, a CSR head and a founder can all follow, in English, Hindi or Odia.</p>
+          </div>
+          <div class="reveal rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-7 shadow-sm dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+            <h3 class="mb-2.5 font-display text-xl font-semibold text-[#412D15] dark:text-[#E1DCC9]">Who it speaks to</h3>
+            <p class="text-[16px] leading-relaxed text-[#412D15]/85 dark:text-[#E1DCC9]/85">Farmers and communities, government and CSR partners, corporate clients, investors and the team itself.</p>
+          </div>
+          <div class="reveal rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-7 shadow-sm dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+            <h3 class="mb-2.5 font-display text-xl font-semibold text-[#412D15] dark:text-[#E1DCC9]">Where it appears</h3>
+            <p class="text-[16px] leading-relaxed text-[#412D15]/85 dark:text-[#E1DCC9]/85">Ecosystem announcements, social media, events, partner decks, training material and merchandise.</p>
+          </div>
+          <div class="reveal rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-7 shadow-sm dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]">
+            <h3 class="mb-2.5 font-display text-xl font-semibold text-[#412D15] dark:text-[#E1DCC9]">Where it stays out</h3>
+            <p class="text-[16px] leading-relaxed text-[#412D15]/85 dark:text-[#E1DCC9]/85">Legal documents and signed agreements. We also advise keeping Kalpi off certificates and audit reports from Credence Certification Services Private Limited, to protect impartiality.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="border-b border-[#412D15]/30 bg-[#1F150C] py-16 text-[#E1DCC9] sm:py-20">
+      <div class="section-shell">
+        <div class="reveal">
+          <div class="eyebrow text-[#E1DCC9]/80">The story</div>
+          <h2 class="mt-3.5 mb-5 font-display text-3xl font-semibold text-[#E1DCC9] sm:text-5xl">Five strands, one nest</h2>
+          <p class="max-w-[36em] text-lg leading-relaxed text-[#E1DCC9]/85 sm:text-xl">Under the Kalpavriksh, the tree of wishes, a small baya weaver watched people build alone. Farmers, founders, boards and auditors were all strong, and all tying separate knots. So Kalpi began to weave.</p>
+        </div>
+
+        <div class="mt-12">
+          <div class="reveal grid grid-cols-1 gap-2 border-t border-[#E1DCC9]/20 py-9 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-7">
+            <div class="font-display text-4xl leading-none font-bold sm:text-[56px]" style="color: rgb(79, 209, 160);">I</div>
+            <div>
+              <h3 class="mb-1.5 font-display text-2xl font-semibold text-[#E1DCC9]">The first strand is community</h3>
+              <div class="mb-3 font-display text-sm font-semibold tracking-[0.06em]" style="color: rgb(79, 209, 160);">Kalpavriksh Sustainable Development Foundation</div>
+              <p class="max-w-[38em] text-base leading-relaxed text-[#E1DCC9]/90 sm:text-lg">Kalpi started in villages, where people already build together. It gathered the green fibre of shared effort: health, livelihoods and development goals that belong to everyone in the nest.</p>
+            </div>
+          </div>
+
+          <div class="reveal grid grid-cols-1 gap-2 border-t border-[#E1DCC9]/20 py-9 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-7">
+            <div class="font-display text-4xl leading-none font-bold sm:text-[56px]" style="color: rgb(181, 224, 104);">II</div>
+            <div>
+              <h3 class="mb-1.5 font-display text-2xl font-semibold text-[#E1DCC9]">The second strand is the farm</h3>
+              <div class="mb-3 font-display text-sm font-semibold tracking-[0.06em]" style="color: rgb(181, 224, 104);">Basal Initiatives Private Limited</div>
+              <p class="max-w-[38em] text-base leading-relaxed text-[#E1DCC9]/90 sm:text-lg">Next came grass and grain. Kalpi carried them from the field to the market, with agritech, energy efficiency and climate work woven in so the nest could stand through any season.</p>
+            </div>
+          </div>
+
+          <div class="reveal grid grid-cols-1 gap-2 border-t border-[#E1DCC9]/20 py-9 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-7">
+            <div class="font-display text-4xl leading-none font-bold sm:text-[56px]" style="color: rgb(108, 196, 224);">III</div>
+            <div>
+              <h3 class="mb-1.5 font-display text-2xl font-semibold text-[#E1DCC9]">The third strand is direction</h3>
+              <div class="mb-3 font-display text-sm font-semibold tracking-[0.06em]" style="color: rgb(108, 196, 224);">Via Nova Consilium Private Limited</div>
+              <p class="max-w-[38em] text-base leading-relaxed text-[#E1DCC9]/90 sm:text-lg">A good nest needs a plan. Kalpi studied the branches, chose a new pathway and showed each venture where to place its next knot.</p>
+            </div>
+          </div>
+
+          <div class="reveal grid grid-cols-1 gap-2 border-t border-[#E1DCC9]/20 py-9 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-7">
+            <div class="font-display text-4xl leading-none font-bold sm:text-[56px]" style="color: rgb(242, 184, 92);">IV</div>
+            <div>
+              <h3 class="mb-1.5 font-display text-2xl font-semibold text-[#E1DCC9]">The fourth strand is trust</h3>
+              <div class="mb-3 font-display text-sm font-semibold tracking-[0.06em]" style="color: rgb(242, 184, 92);">Credence Certification Services Private Limited</div>
+              <p class="max-w-[38em] text-base leading-relaxed text-[#E1DCC9]/90 sm:text-lg">Weaver birds test their nests before anyone moves in. Kalpi asked the same question of every promise: is it sound? Certification gives the nest a name people can rely on.</p>
+            </div>
+          </div>
+
+          <div class="reveal grid grid-cols-1 gap-2 border-t border-[#E1DCC9]/20 py-9 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-7">
+            <div class="font-display text-4xl leading-none font-bold sm:text-[56px]" style="color: rgb(238, 138, 114);">V</div>
+            <div>
+              <h3 class="mb-1.5 font-display text-2xl font-semibold text-[#E1DCC9]">The fifth strand is the loop</h3>
+              <div class="mb-3 font-display text-sm font-semibold tracking-[0.06em]" style="color: rgb(238, 138, 114);">Realloop Advisory Pvt. Ltd.</div>
+              <p class="max-w-[38em] text-base leading-relaxed text-[#E1DCC9]/90 sm:text-lg">The last strand turns back on itself. Kalpi listened, learned and tightened each knot, so every project leaves the nest stronger than it found it.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal mt-3 max-w-[38em] border-t border-[#E1DCC9]/20 pt-9">
+          <h3 class="mb-3 font-display text-[28px] font-semibold text-[#E1DCC9]">The nest holds</h3>
+          <p class="text-base leading-relaxed text-[#E1DCC9]/90 sm:text-lg">Five strands became one nest, hanging safely from the Kalpavriksh. It is strong because it is woven from many, and it is still growing. One Ecosystem. One Purpose.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ventures" class="border-b border-[#412D15]/20 bg-[#E1DCC9] py-16 sm:py-20 dark:border-[#E1DCC9]/15 dark:bg-[#000000]">
+      <div class="section-shell">
+        <div class="reveal">
+          <div class="eyebrow text-[#412D15]/80 dark:text-[#E1DCC9]/80">The five companies</div>
+          <h2 class="mt-3.5 mb-5 font-display text-3xl font-semibold text-[#412D15] sm:text-5xl dark:text-[#E1DCC9]">What each venture adds to the nest</h2>
+          <p class="max-w-[38em] text-lg leading-relaxed text-[#412D15]/85 sm:text-xl dark:text-[#E1DCC9]/85">Each venture has its own colour and its own Kalpi pose. Together the strands make one nest.</p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <article class="reveal flex h-full flex-col gap-3 rounded-2xl border border-[#412D15]/25 border-t-[6px] bg-[#E1DCC9] p-6 shadow-sm dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]" style="border-top-color: rgb(18, 128, 92);">
+            <svg viewBox="0 0 48 48" aria-hidden="true" class="h-12 w-12 fill-none stroke-[#412D15] stroke-[2.5] dark:stroke-[#E1DCC9]"><path stroke-linecap="round" stroke-linejoin="round" d="M24 42V22M24 28C14 28 12 18 12 14c10 0 12 6 12 14M24 24c0-8 6-12 14-12 0 8-4 12-14 12"></path></svg>
+            <div class="font-display text-[13px] font-semibold tracking-[0.06em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">Community</div>
+            <h3 class="font-display text-[19px] leading-snug font-semibold text-[#412D15] dark:text-[#E1DCC9]">Kalpavriksh Sustainable Development Foundation</h3>
+            <p class="text-[16px] leading-relaxed text-[#412D15]/85 dark:text-[#E1DCC9]/85">Social development aligned with the SDGs and government missions. It brings people, purpose and goodwill.</p>
+            <div class="mt-auto border-t border-[#412D15]/20 pt-3 text-[15px] font-medium text-[#412D15] dark:border-[#E1DCC9]/20 dark:text-[#E1DCC9]">Kalpi holds a sapling</div>
+          </article>
+
+          <article class="reveal flex h-full flex-col gap-3 rounded-2xl border border-[#412D15]/25 border-t-[6px] bg-[#E1DCC9] p-6 shadow-sm dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]" style="border-top-color: rgb(141, 187, 63);">
+            <svg viewBox="0 0 48 48" aria-hidden="true" class="h-12 w-12 fill-none stroke-[#412D15] stroke-[2.5] dark:stroke-[#E1DCC9]"><path stroke-linecap="round" stroke-linejoin="round" d="M24 44V10M24 16c-6-2-8-6-8-8 6 0 8 4 8 8zM24 16c6-2 8-6 8-8-6 0-8 4-8 8zM24 26c-6-2-8-6-8-8 6 0 8 4 8 8zM24 26c6-2 8-6 8-8-6 0-8 4-8 8zM24 36c-6-2-8-6-8-8 6 0 8 4 8 8zM24 36c6-2 8-6 8-8-6 0-8 4-8 8z"></path></svg>
+            <div class="font-display text-[13px] font-semibold tracking-[0.06em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">Grassroots enterprise</div>
+            <h3 class="font-display text-[19px] leading-snug font-semibold text-[#412D15] dark:text-[#E1DCC9]">Basal Initiatives Private Limited</h3>
+            <p class="text-[16px] leading-relaxed text-[#412D15]/85 dark:text-[#E1DCC9]/85">Agritech, energy efficiency and climate products and services that connect farmers, technology and markets.</p>
+            <div class="mt-auto border-t border-[#412D15]/20 pt-3 text-[15px] font-medium text-[#412D15] dark:border-[#E1DCC9]/20 dark:text-[#E1DCC9]">Kalpi holds a grain stalk</div>
+          </article>
+
+          <article class="reveal flex h-full flex-col gap-3 rounded-2xl border border-[#412D15]/25 border-t-[6px] bg-[#E1DCC9] p-6 shadow-sm dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]" style="border-top-color: rgb(35, 144, 173);">
+            <svg viewBox="0 0 48 48" aria-hidden="true" class="h-12 w-12 fill-none stroke-[#412D15] stroke-[2.5] dark:stroke-[#E1DCC9]"><circle cx="24" cy="24" r="18"></circle><path stroke-linecap="round" stroke-linejoin="round" d="M31 17l-5 9-9 5 5-9z"></path></svg>
+            <div class="font-display text-[13px] font-semibold tracking-[0.06em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">Strategy</div>
+            <h3 class="font-display text-[19px] leading-snug font-semibold text-[#412D15] dark:text-[#E1DCC9]">Via Nova Consilium Private Limited</h3>
+            <p class="text-[16px] leading-relaxed text-[#412D15]/85 dark:text-[#E1DCC9]/85">Strategic advisory and business building. It brings structure, direction and new pathways.</p>
+            <div class="mt-auto border-t border-[#412D15]/20 pt-3 text-[15px] font-medium text-[#412D15] dark:border-[#E1DCC9]/20 dark:text-[#E1DCC9]">Kalpi holds a compass</div>
+          </article>
+
+          <article class="reveal flex h-full flex-col gap-3 rounded-2xl border border-[#412D15]/25 border-t-[6px] bg-[#E1DCC9] p-6 shadow-sm dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]" style="border-top-color: rgb(233, 162, 59);">
+            <svg viewBox="0 0 48 48" aria-hidden="true" class="h-12 w-12 fill-none stroke-[#412D15] stroke-[2.5] dark:stroke-[#E1DCC9]"><circle cx="24" cy="24" r="18"></circle><path stroke-linecap="round" stroke-linejoin="round" d="M15 25l6 6 13-14"></path></svg>
+            <div class="font-display text-[13px] font-semibold tracking-[0.06em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">Trust</div>
+            <h3 class="font-display text-[19px] leading-snug font-semibold text-[#412D15] dark:text-[#E1DCC9]">Credence Certification Services Private Limited</h3>
+            <p class="text-[16px] leading-relaxed text-[#412D15]/85 dark:text-[#E1DCC9]/85">Certification that gives customers and partners confidence that standards are met.</p>
+            <div class="mt-auto border-t border-[#412D15]/20 pt-3 text-[15px] font-medium text-[#412D15] dark:border-[#E1DCC9]/20 dark:text-[#E1DCC9]">Kalpi wears a check-mark badge</div>
+          </article>
+
+          <article class="reveal flex h-full flex-col gap-3 rounded-2xl border border-[#412D15]/25 border-t-[6px] bg-[#E1DCC9] p-6 shadow-sm dark:border-[#E1DCC9]/20 dark:bg-[#1F150C]" style="border-top-color: rgb(201, 73, 47);">
+            <svg viewBox="0 0 48 48" aria-hidden="true" class="h-12 w-12 fill-none stroke-[#412D15] stroke-[2.5] dark:stroke-[#E1DCC9]"><circle cx="21" cy="21" r="12"></circle><path stroke-linecap="round" stroke-linejoin="round" d="M30 30l12 12"></path></svg>
+            <div class="font-display text-[13px] font-semibold tracking-[0.06em] text-[#412D15]/75 uppercase dark:text-[#E1DCC9]/75">Insight</div>
+            <h3 class="font-display text-[19px] leading-snug font-semibold text-[#412D15] dark:text-[#E1DCC9]">Realloop Advisory Pvt. Ltd.</h3>
+            <p class="text-[16px] leading-relaxed text-[#412D15]/85 dark:text-[#E1DCC9]/85">Advisory built on feedback loops. It brings learning and continuous improvement.</p>
+            <div class="mt-auto border-t border-[#412D15]/20 pt-3 text-[15px] font-medium text-[#412D15] dark:border-[#E1DCC9]/20 dark:text-[#E1DCC9]">Kalpi holds a magnifying glass</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="use" class="border-b border-[#412D15]/20 bg-[#1F150C]/[0.06] py-16 sm:py-20 dark:border-[#E1DCC9]/15 dark:bg-[#1F150C]">
+      <div class="section-shell">
+        <div class="reveal">
+          <div class="eyebrow text-[#412D15]/80 dark:text-[#E1DCC9]/80">Using Kalpi</div>
+          <h2 class="mt-3.5 mb-5 font-display text-3xl font-semibold text-[#412D15] sm:text-5xl dark:text-[#E1DCC9]">Simple rules so the nest stays tidy</h2>
+        </div>
+        <div class="mt-9 grid gap-5 md:grid-cols-2">
+          <div class="reveal h-full rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-6 shadow-sm dark:border-[#E1DCC9]/20 dark:bg-[#000000]">
+            <h3 class="mb-3 font-display text-[19px] font-semibold text-[#412D15] dark:text-[#E1DCC9]">Do</h3>
+            <ul class="list-disc space-y-2 pl-5 text-[16px] text-[#412D15]/85 dark:text-[#E1DCC9]/85">
+              <li>Pair Kalpi with the company logo, never replace it</li>
+              <li>Use the venture colour and pose for company content</li>
+              <li>Use the full logo with tagline for ecosystem moments</li>
+              <li>Keep a clear space around the bird</li>
+            </ul>
+          </div>
+          <div class="reveal h-full rounded-2xl border border-[#412D15]/25 bg-[#E1DCC9] p-6 shadow-sm dark:border-[#E1DCC9]/20 dark:bg-[#000000]">
+            <h3 class="mb-3 font-display text-[19px] font-semibold text-[#412D15] dark:text-[#E1DCC9]">Avoid</h3>
+            <ul class="list-disc space-y-2 pl-5 text-[16px] text-[#412D15]/85 dark:text-[#E1DCC9]/85">
+              <li>Changing the bird's colours or proportions</li>
+              <li>Placing Kalpi on legal papers, certificates or audit reports</li>
+              <li>Adding extra characters or speech bubbles to the logo</li>
+              <li>Using the mascot before the name and trademark search is complete</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-[#E1DCC9]/15 bg-[#1F150C] py-14 text-center text-[#E1DCC9]">
+      <div class="section-shell">
+        <div class="font-display text-3xl font-bold text-[#E1DCC9] sm:text-[40px]">Weaving Growth, Together.</div>
+        <p class="mt-4 font-display text-[13px] font-semibold tracking-[0.22em] text-[#E1DCC9]/80 uppercase">One Ecosystem • One Purpose</p>
+        <a href="#top" class="mt-6 inline-block font-display text-[15px] font-semibold text-[#E1DCC9] underline-offset-4 hover:underline">Back to the top ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#E1DCC9]/15 bg-[#000000] px-5 pt-14 pb-24 text-[#E1DCC9] sm:px-8 sm:pb-8 lg:px-12">
+    <div class="mx-auto grid max-w-[1280px] gap-10 md:grid-cols-2 lg:grid-cols-[1.25fr_.6fr_.8fr_1fr]">
+      <div>
+        <a href="../index.html#home" class="inline-flex items-center gap-3" aria-label="Credence home">
+          <span class="grid size-10 shrink-0 place-items-center rounded-lg border border-[#E1DCC9]/25 bg-[#E1DCC9] p-1" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="size-full"><path d="M44 16.5A19.5 19.5 0 1 0 44 47.5" fill="none" stroke="#1F150C" stroke-width="7" stroke-linecap="round"/><path d="m26 32.5 6.5 6.5 13-15" fill="none" stroke="#412D15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="grid gap-0.5 leading-none"><strong class="font-display text-lg font-bold tracking-[.06em] uppercase">Credence</strong><small class="text-[9px] tracking-[.14em] text-[#E1DCC9]/75 uppercase">Certification Services</small></span>
+        </a>
+        <p class="mt-5 max-w-sm text-sm leading-7 text-[#E1DCC9]/80">Independent Third-Party Certification, Verification &amp; Assessment Services</p>
+      </div>
+      <div>
+        <h4 class="font-display text-xs font-semibold tracking-wider text-[#E1DCC9] uppercase">Navigate</h4>
+        <div class="mt-4 grid gap-2 text-sm text-[#E1DCC9]/80">
+          <a class="hover:text-[#E1DCC9]" href="../index.html#home">Home</a>
+          <a class="hover:text-[#E1DCC9]" href="../index.html#about">About</a>
+          <a class="font-semibold text-[#E1DCC9]" href="./">Kalpi Story</a>
+          <a class="hover:text-[#E1DCC9]" href="../services/cbam-verification/">CBAM Verification</a>
+          <a class="hover:text-[#E1DCC9]" href="../resources/">Resources</a>
+          <a class="hover:text-[#E1DCC9]" href="../index.html#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-display text-xs font-semibold tracking-wider text-[#E1DCC9] uppercase">Connect</h4>
+        <div class="mt-4 grid gap-2 text-sm text-[#E1DCC9]/80">
+          <a class="hover:text-[#E1DCC9]" href="tel:+917873112221">+91 78731 12221</a>
+          <a class="break-all hover:text-[#E1DCC9]" href="mailto:business@credencecertification.com">business@credencecertification.com</a>
+        </div>
+      </div>
+      <div>
+        <p class="font-display text-2xl leading-tight font-semibold text-[#E1DCC9]">Explore certification</p>
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          <a href="../index.html#contact" class="inline-flex items-center rounded-lg bg-[#E1DCC9] px-4 py-2 text-xs font-semibold text-[#000000] transition hover:bg-[#E1DCC9]/90">Request a quote ↗</a>
+          <a href="../services/cbam-verification/" class="inline-flex items-center rounded-lg border border-[#E1DCC9]/55 px-4 py-2 text-xs font-semibold text-[#E1DCC9] transition hover:bg-[#E1DCC9] hover:text-[#000000]">CBAM Readiness →</a>
+        </div>
+      </div>
+    </div>
+    <div class="mx-auto mt-10 flex max-w-[1280px] flex-col gap-3 border-t border-[#E1DCC9]/20 pt-5 text-xs text-[#E1DCC9]/75 sm:flex-row sm:items-center sm:justify-between">
+      <p>© <span id="year">2026</span> Credence Certification Services Pvt. Ltd. All rights reserved.</p>
+      <a class="hover:text-[#E1DCC9]" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="fixed right-5 bottom-5 z-50 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6" aria-label="Quick contact options">
+    <button class="back-to-top flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#E1DCC9]/45 bg-[#1F150C] text-[#E1DCC9] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#000000]" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    </button>
+    <div class="float-group relative flex items-center">
+      <span class="float-tooltip pointer-events-none absolute right-full mr-3 hidden rounded-lg border border-[#412D15]/30 bg-[#E1DCC9] px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-[#412D15] shadow-md dark:border-[#E1DCC9]/25 dark:bg-[#1F150C] dark:text-[#E1DCC9] sm:inline-block">WhatsApp · +91 78731 12221</span>
+      <a class="flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[#E1DCC9]/50 bg-[#1F150C] text-[#E1DCC9] shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#000000]" href="https://wa.me/917873112221?text=Hello%20Credence%20Certification%20Services%2C%20I%20would%20like%20to%20discuss%20certification." target="_blank" rel="noopener noreferrer" aria-label="Chat with Credence on WhatsApp">
+        <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.89 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
