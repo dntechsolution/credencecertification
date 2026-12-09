@@ -252,46 +252,136 @@ if (presetParam) {
   requestAnimationFrame(() => applySchemePreset(presetParam, window.location.hash === '#contact', false));
 }
 
-// WhatsApp enquiry form handler (supports #contact-form and #cbam-quote-form)
+// Quote / enquiry form handler: FormSubmit.co -> business@credencecertification.com with mailto & WhatsApp options
+const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/business@credencecertification.com';
+
+function collectEnquiryDetails(form) {
+  const data = new FormData(form);
+  return {
+    name: String(data.get('name') || '').trim(),
+    email: String(data.get('email') || '').trim(),
+    organisation: String(data.get('organisation') || '').trim(),
+    employees: String(data.get('employees') || '').trim(),
+    sector: String(data.get('sector') || '').trim(),
+    scheme: String(data.get('scheme') || '').trim(),
+    message: String(data.get('message') || '').trim(),
+    consent: Boolean(data.get('privacy_consent'))
+  };
+}
+
+function buildMailtoUrl(details) {
+  const subject = `Quote Enquiry — ${details.scheme} (${details.organisation})`;
+  const bodyLines = [
+    `Name: ${details.name}`,
+    `Email: ${details.email}`,
+    `Organisation: ${details.organisation}`,
+    details.employees ? `Employee count: ${details.employees}` : '',
+    details.sector ? `Sector / Products: ${details.sector}` : '',
+    `Service / Scheme: ${details.scheme}`,
+    `Privacy Policy Consent: Accepted`,
+    '',
+    `Message:`,
+    details.message || 'No additional details provided.'
+  ].filter((line) => line !== '');
+  return `mailto:business@credencecertification.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+}
+
+function buildWhatsAppUrl(details) {
+  const enquiry = [
+    '*Certification / Verification enquiry*',
+    `*Name:* ${details.name}`,
+    `*Email:* ${details.email}`,
+    `*Organisation:* ${details.organisation}`,
+    details.employees ? `*Employee count:* ${details.employees}` : '',
+    details.sector ? `*Sector / Products:* ${details.sector}` : '',
+    `*Service / Scheme:* ${details.scheme}`,
+    `*Message:* ${details.message || 'No additional details provided.'}`
+  ].filter(Boolean).join('\n');
+  return `https://wa.me/917873112221?text=${encodeURIComponent(enquiry)}`;
+}
+
 document.querySelectorAll('#contact-form, #cbam-quote-form').forEach((form) => {
   const statusEl = form.querySelector('#form-status, .form-status') || document.querySelector('#form-status');
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const whatsappBtn = form.querySelector('[data-whatsapp-submit]');
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     if (!form.checkValidity()) {
-      if (statusEl) statusEl.textContent = 'Complete your name, organisation and certification scheme.';
+      if (statusEl) statusEl.textContent = 'Please complete all required fields and accept the Privacy Policy consent box.';
       form.reportValidity();
       return;
     }
 
-    const data = new FormData(form);
-    const name = String(data.get('name') || '').trim();
-    const organisation = String(data.get('organisation') || '').trim();
-    const employees = String(data.get('employees') || '').trim();
-    const scheme = String(data.get('scheme') || '').trim();
-    const sector = String(data.get('sector') || '').trim();
-    const message = String(data.get('message') || '').trim();
+    const details = collectEnquiryDetails(form);
+    const originalBtnText = submitBtn ? submitBtn.textContent : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending enquiry...';
+    }
+    if (statusEl) statusEl.textContent = 'Sending your enquiry to business@credencecertification.com...';
 
-    const enquiry = [
-      '*Certification / Verification enquiry*',
-      `*Name:* ${name}`,
-      `*Organisation:* ${organisation}`,
-      employees ? `*Employee count:* ${employees}` : '',
-      sector ? `*Sector / Products:* ${sector}` : '',
-      `*Service / Scheme:* ${scheme}`,
-      message ? `*Message:* ${message}` : '*Message:* No additional details provided.'
-    ].filter(Boolean).join('\n');
+    try {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: details.name,
+          email: details.email,
+          organisation: details.organisation,
+          employees: details.employees || 'Not specified',
+          sector: details.sector || 'Not specified',
+          scheme: details.scheme,
+          message: details.message || 'No additional details provided.',
+          privacy_consent: 'Accepted',
+          _replyto: details.email,
+          _subject: `Credence Quote Enquiry: ${details.scheme} — ${details.organisation}`,
+          _template: 'table'
+        })
+      });
 
-    const whatsappUrl = `https://wa.me/917873112221?text=${encodeURIComponent(enquiry)}`;
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const payload = await response.json();
+      if (payload.success === false || payload.success === 'false') {
+        throw new Error(payload.message || 'Form submission rejected');
+      }
+
+      form.reset();
+      if (statusEl) {
+        statusEl.textContent = 'Enquiry submitted to business@credencecertification.com. Our team will respond shortly.';
+      }
+    } catch {
+      const mailtoUrl = buildMailtoUrl(details);
+      window.location.href = mailtoUrl;
+      if (statusEl) {
+        statusEl.textContent = 'Opened your email client addressed to business@credencecertification.com. You can also send via WhatsApp below.';
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    }
+  });
+
+  whatsappBtn?.addEventListener('click', () => {
+    if (!form.checkValidity()) {
+      if (statusEl) statusEl.textContent = 'Please complete all required fields and accept the Privacy Policy consent box.';
+      form.reportValidity();
+      return;
+    }
+    const details = collectEnquiryDetails(form);
     const whatsappLink = document.createElement('a');
-    whatsappLink.href = whatsappUrl;
+    whatsappLink.href = buildWhatsAppUrl(details);
     whatsappLink.target = '_blank';
     whatsappLink.rel = 'noopener noreferrer';
     document.body.append(whatsappLink);
     whatsappLink.click();
     whatsappLink.remove();
-
     if (statusEl) statusEl.textContent = 'WhatsApp opened. Review the details, then send your enquiry.';
   });
 });
